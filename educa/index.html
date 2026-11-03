@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educa+ Central Escolar - Portal do Aluno</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Customizado -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-[#F0F4F8] font-['Inter',sans-serif] min-h-screen flex text-[#0F172A]">
+
+  <div class="w-full min-h-screen flex">
+    
+    <!-- PAINEL ESQUERDO -->
+    <div class="hidden lg:flex lg:w-5/12 bg-[#0E1326] relative overflow-hidden flex-col justify-center px-16 text-white z-0">
+      <div class="absolute -top-10 left-10 w-80 h-80 bg-[#161D3A]/60 rounded-full pointer-events-none"></div>
+      <div class="absolute top-1/3 -left-20 w-72 h-72 bg-[#141A33]/50 rounded-full pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-10 w-96 h-96 bg-[#161E38]/80 rounded-full pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <h2 class="text-indigo-400 font-bold tracking-widest uppercase text-xl mb-4">
+          PORTAL DO ALUNO
+        </h2>
+        <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight text-white mb-2">
+          Educa+
+        </h1>
+        <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight text-white">
+          Central Escolar
+        </h1>
+      </div>
+    </div>
+
+    <!-- PAINEL DIREITO -->
+    <div class="w-full lg:w-7/12 flex items-center justify-center p-6 bg-[#F0F4F8]">
+      
+      <!-- CARTÃO DE LOGIN -->
+      <div id="loginCard" class="w-full max-w-[440px] bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100">
+        
+        <div class="flex justify-center mb-6">
+          <div class="w-32 h-32 relative flex items-center justify-center">
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+              <circle cx="100" cy="100" r="85" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="4 4" />
+              <g transform="translate(45, 35)">
+                <path d="M50 85 C30 75 10 80 0 85 L0 25 C10 20 30 15 50 25 C70 15 90 20 100 25 L100 85 C90 80 70 75 50 85 Z" fill="none" stroke="#0284C7" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M50 25 L50 85" fill="none" stroke="#0284C7" stroke-width="6"/>
+                <path d="M25 20 Q50 -10 75 20" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round"/>
+                <path d="M50 5 Q50 -15 50 -15" fill="none" stroke="#EA580C" stroke-width="6" stroke-linecap="round"/>
+              </g>
+              <circle cx="155" cy="55" r="5" fill="#EAB308" />
+              <circle cx="45" cy="145" r="6" fill="#06B6D4" />
+              <circle cx="160" cy="120" r="4" fill="#EC4899" />
+              <circle cx="40" cy="60" r="5" fill="#8B5CF6" />
+            </svg>
+            <div class="absolute bottom-1 text-center">
+              <span class="block font-extrabold text-xl text-[#0284C7] leading-none">Educa<span class="text-[#EF4444]">+</span></span>
+              <span class="block text-[10px] font-semibold text-[#0284C7] tracking-wider uppercase mt-0.5">Central Escolar</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mb-8">
+          <h2 class="text-2xl font-bold text-[#0F172A] tracking-tight">Bem-vindo</h2>
+          <p class="text-xs text-slate-400 font-medium mt-1">Acesse o Portal do Aluno</p>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">MATRÍCULA</label>
+            <input type="text" class="custom-input" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">SENHA</label>
+            <input type="password" class="custom-input" />
+            <div class="text-right mt-2">
+              <button type="button" onclick="showScreen('reset')" class="text-xs font-semibold text-[#4338CA] hover:underline">
+                Esqueci minha senha
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="w-full bg-[#0E1326] hover:bg-[#1A2242] text-white font-semibold py-3.5 rounded-xl transition-all duration-200 mt-2 shadow-md">
+            Fazer Login
+          </button>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+          <span class="text-xs text-slate-400 font-medium">Ainda não está matriculado? </span>
+          <a href="#" class="text-xs font-bold text-[#4338CA] hover:underline ml-1">Fazer Matrícula</a>
+        </div>
+      </div>
+
+      <!-- CARTÃO DE RECUPERAR SENHA -->
+      <div id="resetCard" class="w-full max-w-[440px] bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100 hidden">
+        
+        <button type="button" onclick="showScreen('login')" class="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-800 mb-8 transition-colors">
+          <i class="fa-solid fa-chevron-left text-[10px] mr-1.5"></i> Voltar ao login
+        </button>
+
+        <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center mb-6 text-[#4338CA]">
+          <i class="fa-regular fa-envelope text-xl"></i>
+        </div>
+
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-[#0F172A] tracking-tight">Recuperar senha</h2>
+          <p class="text-xs text-slate-400 leading-relaxed mt-2">
+            Digite seu e-mail institucional e enviaremos as instruções para redefinir sua senha.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">MATRÍCULA</label>
+            <input type="text" class="custom-input" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">E-MAIL</label>
+            <input type="email" class="custom-input" />
+          </div>
+
+          <button type="button" class="w-full bg-[#0E1326] hover:bg-[#1A2242] text-white font-semibold py-3.5 rounded-xl transition-all duration-200 mt-2 shadow-md">
+            Enviar instruções
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Certifique-se de que o script está referenciado aqui -->
+  <script src="script.js"></script>
+</body>
+</html>
