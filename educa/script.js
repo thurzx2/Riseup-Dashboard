@@ -1,4 +1,3 @@
-// Função para alternar entre os cartões de Login e Recuperação de Senha
 function showScreen(screen) {
   const loginCard = document.getElementById('loginCard');
   const resetCard = document.getElementById('resetCard');
