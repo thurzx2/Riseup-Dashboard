@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividades | Educa+</title>
+    <link rel="icon" type="image/x-icon" href="Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+<link rel="stylesheet" href="academico.css">
+<script src="academico.js" defer></script>
+</head>
+<body class="academic-page">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <aside class="sidebar">
+        <div class="user-profile">
+            <div class="avatar">LA</div>
+            <div>
+                <h3>Lucas Almeida</h3>
+                <p>2º Ano - Turma B</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="inicio.html"><i class="ph ph-house"></i> Início</a>
+            <a href="notificacoes.html"><i class="ph ph-bell"></i> Notificações</a>
+            <a href="atividades.html" class="active" aria-current="page"><i class="ph ph-activity" aria-hidden="true"></i> Atividades</a>
+            <a href="horarios.html"><i class="ph ph-calendar-blank" aria-hidden="true"></i> Horários</a>
+            <a href="#"><i class="ph ph-gear"></i> Configurações</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <span>Atividades</span>
+        </header>
+
+<div class="content-wrapper" id="conteudo" tabindex="-1"><div><h1>Atividades &amp; Tarefas</h1><p class="subtitle">Acompanhe instruções, critérios, pontuação e entregas em um só lugar</p></div>
+<div class="stats" aria-label="Resumo de atividades"><div class="stat"><span class="symbol amber" aria-hidden="true">◷</span><div><strong id="pendentes">4</strong><small>Pendentes</small></div></div><div class="stat"><span class="symbol green" aria-hidden="true">✓</span><div><strong id="concluidas">1</strong><small>Concluídas</small></div></div><div class="stat"><span class="symbol" aria-hidden="true">☆</span><div><strong>86 pts</strong><small>Pontos obtidos</small></div></div><div class="stat"><span class="symbol" aria-hidden="true">♧</span><div><strong>430 pts</strong><small>Pontos disponíveis</small></div></div></div>
+<div class="choices" aria-label="Filtrar atividades"><button type="button" data-filter="todas" aria-pressed="true">Todas</button><button type="button" data-filter="pendentes" aria-pressed="false">Pendentes</button><button type="button" data-filter="concluidas" aria-pressed="false">Concluídas</button></div>
+<div id="activity-list"></div><p id="feedback" role="status"></p><p class="demo-note">Dados demonstrativos. As marcações ficam apenas neste navegador. Selecionar um arquivo não realiza uma entrega à escola.</p><noscript>Ative o JavaScript para visualizar as atividades e usar os filtros.</noscript></div></main></body></html>
