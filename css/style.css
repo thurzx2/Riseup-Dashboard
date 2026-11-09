@@ -147,6 +147,13 @@ a {
     border-radius: 12px;
 }
 
+.card img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    border-radius: 14px;
+}
+
 .card p {
     color: #6b7280;
     font-size: 13px;
