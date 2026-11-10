@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fale Conosco | Riseup</title>
+  <link rel="stylesheet" href="../CSS/faleconosco.css">
+</head>
+<body>
+
+  <div class="menu">
+    <div class="usuario">
+      <div class="foto">LA</div>
+      <div>
+        <p class="nome">Lucas Almeida</p>
+        <p class="turma">2º Ano - Turma B</p>
+      </div>
+    </div>
+
+    <a href="inicio.html">Início</a>
+    <a href="notificacoes.html">Notificações</a>
+    <a href="#">Configurações</a>
+    <a href="faleconosco.html" aria-current="page">Fale Conosco</a>
+  </div>
+
+  <main class="principal">
+    <h1>Fale Conosco</h1>
+    <p class="descricao">
+      Envie sua mensagem para a coordenação, professores ou suporte.
+    </p>
+
+    <div class="conteudo">
+      <section class="caixa">
+        <h2>Nova mensagem</h2>
+
+        <form id="formulario">
+          <label for="destino">Para quem?</label>
+          <select id="destino" required>
+            <option value="">Selecione</option>
+            <option value="Coordenação">Coordenação</option>
+            <option value="Professores">Professores</option>
+            <option value="Suporte técnico">Suporte técnico</option>
+          </select>
+
+          <label for="assunto">Assunto</label>
+          <input
+            type="text"
+            id="assunto"
+            placeholder="Digite o assunto"
+            maxlength="100"
+            required
+          >
+
+          <label for="mensagem">Mensagem</label>
+          <textarea
+            id="mensagem"
+            rows="6"
+            maxlength="500"
+            placeholder="Digite sua mensagem"
+            required
+          ></textarea>
+          <p class="contador" id="contador">0/500</p>
+
+          <p id="aviso" role="status" aria-live="polite"></p>
+
+          <button type="submit" id="botao">Enviar mensagem</button>
+        </form>
+      </section>
+
+      <section class="caixa">
+        <h2>Mensagens enviadas</h2>
+        <ul id="lista"></ul>
+        <p id="vazio">Você ainda não enviou nenhuma mensagem.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="../mainjs/faleconosco.js"></script>
+</body>
+</html>
