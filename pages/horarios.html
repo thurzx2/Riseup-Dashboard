@@ -1,36 +1,162 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horários & Calendário | Educa+</title>
-    <link rel="icon" type="image/x-icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
-    <link rel="stylesheet" href="../css/style.css">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-<link rel="stylesheet" href="../css/academico.css">
-<script src="../mainjs/academico.js" defer></script>
-</head>
-<body class="academic-page">
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <aside class="sidebar">
-        <div class="user-profile">
-            <div class="avatar">LA</div>
-            <div>
-                <h3>Lucas Almeida</h3>
-                <p>2º Ano - Turma B</p>
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <title>
+            Hor&aacute;rios &amp; Calend&aacute;rio | Educa+
+        </title>
+        <link href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico" rel="icon" type="image/x-icon"/>
+        <link href="../css/style.css" rel="stylesheet"/>
+        <script src="https://unpkg.com/@phosphor-icons/web">
+        </script>
+        <link href="../css/academico.css" rel="stylesheet"/>
+        <script defer="" src="../mainjs/academico.js">
+        </script>
+    </head>
+    <body class="academic-page">
+        <a class="skip-link" href="#conteudo">
+            Pular para o conte&uacute;do
+        </a>
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar">
+                    LA
+                </div>
+                <div>
+                    <h3>
+                        Lucas Almeida
+                    </h3>
+                    <p>
+                        2&ordm; Ano - Turma B
+                    </p>
+                </div>
             </div>
-        </div>
-
-        <nav class="nav-menu">
-            <a href="inicio.html"><i class="ph ph-house"></i> Início</a>
-            <a href="notificacoes.html"><i class="ph ph-bell"></i> Notificações</a>
-            <a href="#"><i class="ph ph-gear"></i> Configurações</a>
-        </nav>
-    </aside>
-
-    <main class="main-content">
-        <header class="top-header">
-            <span>Horários & Calendário</span>
-        </header>
-
-<div class="content-wrapper" id="conteudo" tabindex="-1"><div><h1>Horários &amp; Calendário</h1><p class="subtitle">Grade de aulas semanal – 2º Ano Ensino Médio</p></div><div class="choices days" aria-label="Selecionar dia da semana"><button type="button" data-day="0" aria-pressed="false">Segunda</button><button type="button" data-day="1" aria-pressed="true">Terça</button><button type="button" data-day="2" aria-pressed="false">Quarta</button><button type="button" data-day="3" aria-pressed="false">Quinta</button><button type="button" data-day="4" aria-pressed="false">Sexta</button></div><section class="panel" aria-label="Grade de aulas"><p class="schedule-label" id="schedule-label" aria-live="polite"></p><ol id="schedule" class="timeline"></ol></section><section class="panel"><h2>Próximos Eventos</h2><ul class="events"><li><time datetime="2026-09-11">11<small>Set</small></time><span>Entrega – Trabalho de Geografia</span></li><li><time datetime="2026-09-15">15<small>Set</small></time><span>Prazo inscrição Feira de Ciências</span></li><li><time datetime="2026-09-18">18<small>Set</small></time><span>Simulado de Física</span></li><li><time datetime="2026-09-20">20<small>Set</small></time><span>Reunião de Pais e Mestres – 19h</span></li><li><time datetime="2026-09-25">25<small>Set</small></time><span>Início do 3º Bimestre</span></li></ul></section><p class="demo-note">Exemplo do protótipo: terça-feira, às 08:40. Os dias e eventos são demonstrativos; “Agora” não representa o horário real.</p><noscript>Ative o JavaScript para visualizar a grade de aulas.</noscript></div></main></body></html>
+            <nav class="nav-menu">
+                <a href="inicio.html">
+                    <i class="ph ph-house">
+                    </i>
+                    In&iacute;cio
+                </a>
+                <a href="notificacoes.html">
+                    <i class="ph ph-bell">
+                    </i>
+                    Notifica&ccedil;&otilde;es
+                </a>
+                <a href="#">
+                    <i class="ph ph-gear">
+                    </i>
+                    Configura&ccedil;&otilde;es
+                </a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-header">
+                <span>
+                    Hor&aacute;rios &amp; Calend&aacute;rio
+                </span>
+            </header>
+            <div class="content-wrapper" id="conteudo" tabindex="-1">
+                <div>
+                    <h1>
+                        Hor&aacute;rios &amp; Calend&aacute;rio
+                    </h1>
+                    <p class="subtitle">
+                        Grade de aulas semanal &ndash; 2&ordm; Ano Ensino M&eacute;dio
+                    </p>
+                </div>
+                <div aria-label="Selecionar dia da semana" class="choices days">
+                    <button aria-pressed="false" data-day="0" type="button">
+                        Segunda
+                    </button>
+                    <button aria-pressed="true" data-day="1" type="button">
+                        Ter&ccedil;a
+                    </button>
+                    <button aria-pressed="false" data-day="2" type="button">
+                        Quarta
+                    </button>
+                    <button aria-pressed="false" data-day="3" type="button">
+                        Quinta
+                    </button>
+                    <button aria-pressed="false" data-day="4" type="button">
+                        Sexta
+                    </button>
+                </div>
+                <section aria-label="Grade de aulas" class="panel">
+                    <p aria-live="polite" class="schedule-label" id="schedule-label">
+                    </p>
+                    <ol class="timeline" id="schedule">
+                    </ol>
+                </section>
+                <section class="panel">
+                    <h2>
+                        Pr&oacute;ximos Eventos
+                    </h2>
+                    <ul class="events">
+                        <li>
+                            <time datetime="2026-09-11">
+                                11
+                                <small>
+                                    Set
+                                </small>
+                            </time>
+                            <span>
+                                Entrega &ndash; Trabalho de Geografia
+                            </span>
+                        </li>
+                        <li>
+                            <time datetime="2026-09-15">
+                                15
+                                <small>
+                                    Set
+                                </small>
+                            </time>
+                            <span>
+                                Prazo inscri&ccedil;&atilde;o Feira de Ci&ecirc;ncias
+                            </span>
+                        </li>
+                        <li>
+                            <time datetime="2026-09-18">
+                                18
+                                <small>
+                                    Set
+                                </small>
+                            </time>
+                            <span>
+                                Simulado de F&iacute;sica
+                            </span>
+                        </li>
+                        <li>
+                            <time datetime="2026-09-20">
+                                20
+                                <small>
+                                    Set
+                                </small>
+                            </time>
+                            <span>
+                                Reuni&atilde;o de Pais e Mestres &ndash; 19h
+                            </span>
+                        </li>
+                        <li>
+                            <time datetime="2026-09-25">
+                                25
+                                <small>
+                                    Set
+                                </small>
+                            </time>
+                            <span>
+                                In&iacute;cio do 3&ordm; Bimestre
+                            </span>
+                        </li>
+                    </ul>
+                </section>
+                <p class="demo-note">
+                    Exemplo do prot&oacute;tipo: ter&ccedil;a-feira, &agrave;s 08:40. Os dias e eventos s&atilde;o demonstrativos; &ldquo;Agora&rdquo; n&atilde;o representa o hor&aacute;rio real.
+                </p>
+                <noscript>
+                    Ative o JavaScript para visualizar a grade de aulas.
+                </noscript>
+            </div>
+        </main>
+    </body>
+</html>

@@ -1,39 +1,146 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Atividades | Educa+</title>
-    <link rel="icon" type="image/x-icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
-    <link rel="stylesheet" href="../css/style.css">
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-<link rel="stylesheet" href="../css/academico.css">
-<script src="../mainjs/academico.js" defer></script>
-</head>
-<body class="academic-page">
-<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-    <aside class="sidebar">
-        <div class="user-profile">
-            <div class="avatar">LA</div>
-            <div>
-                <h3>Lucas Almeida</h3>
-                <p>2º Ano - Turma B</p>
+    <head>
+        <meta charset="utf-8"/>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+        <title>
+            Atividades | Educa+
+        </title>
+        <link href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico" rel="icon" type="image/x-icon"/>
+        <link href="../css/style.css" rel="stylesheet"/>
+        <script src="https://unpkg.com/@phosphor-icons/web">
+        </script>
+        <link href="../css/academico.css" rel="stylesheet"/>
+        <script defer="" src="../mainjs/academico.js">
+        </script>
+    </head>
+    <body class="academic-page">
+        <a class="skip-link" href="#conteudo">
+            Pular para o conte&uacute;do
+        </a>
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar">
+                    LA
+                </div>
+                <div>
+                    <h3>
+                        Lucas Almeida
+                    </h3>
+                    <p>
+                        2&ordm; Ano - Turma B
+                    </p>
+                </div>
             </div>
-        </div>
-
-        <nav class="nav-menu">
-            <a href="inicio.html"><i class="ph ph-house"></i> Início</a>
-            <a href="notificacoes.html"><i class="ph ph-bell"></i> Notificações</a>
-            <a href="#"><i class="ph ph-gear"></i> Configurações</a>
-        </nav>
-    </aside>
-
-    <main class="main-content">
-        <header class="top-header">
-            <span>Atividades</span>
-        </header>
-
-<div class="content-wrapper" id="conteudo" tabindex="-1"><div><h1>Atividades &amp; Tarefas</h1><p class="subtitle">Acompanhe instruções, critérios, pontuação e entregas em um só lugar</p></div>
-<div class="stats" aria-label="Resumo de atividades"><div class="stat"><span class="symbol amber" aria-hidden="true">◷</span><div><strong id="pendentes">4</strong><small>Pendentes</small></div></div><div class="stat"><span class="symbol green" aria-hidden="true">✓</span><div><strong id="concluidas">1</strong><small>Concluídas</small></div></div><div class="stat"><span class="symbol" aria-hidden="true">☆</span><div><strong>86 pts</strong><small>Pontos obtidos</small></div></div><div class="stat"><span class="symbol" aria-hidden="true">♧</span><div><strong>430 pts</strong><small>Pontos disponíveis</small></div></div></div>
-<div class="choices" aria-label="Filtrar atividades"><button type="button" data-filter="todas" aria-pressed="true">Todas</button><button type="button" data-filter="pendentes" aria-pressed="false">Pendentes</button><button type="button" data-filter="concluidas" aria-pressed="false">Concluídas</button></div>
-<div id="activity-list"></div><p id="feedback" role="status"></p><p class="demo-note">Dados demonstrativos. As marcações ficam apenas neste navegador. Selecionar um arquivo não realiza uma entrega à escola.</p><noscript>Ative o JavaScript para visualizar as atividades e usar os filtros.</noscript></div></main></body></html>
+            <nav class="nav-menu">
+                <a href="inicio.html">
+                    <i class="ph ph-house">
+                    </i>
+                    In&iacute;cio
+                </a>
+                <a href="notificacoes.html">
+                    <i class="ph ph-bell">
+                    </i>
+                    Notifica&ccedil;&otilde;es
+                </a>
+                <a href="#">
+                    <i class="ph ph-gear">
+                    </i>
+                    Configura&ccedil;&otilde;es
+                </a>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <header class="top-header">
+                <span>
+                    Atividades
+                </span>
+            </header>
+            <div class="content-wrapper" id="conteudo" tabindex="-1">
+                <div>
+                    <h1>
+                        Atividades &amp; Tarefas
+                    </h1>
+                    <p class="subtitle">
+                        Acompanhe instru&ccedil;&otilde;es, crit&eacute;rios, pontua&ccedil;&atilde;o e entregas em um s&oacute; lugar
+                    </p>
+                </div>
+                <div aria-label="Resumo de atividades" class="stats">
+                    <div class="stat">
+                        <span aria-hidden="true" class="symbol amber">
+                            ◷
+                        </span>
+                        <div>
+                            <strong id="pendentes">
+                                4
+                            </strong>
+                            <small>
+                                Pendentes
+                            </small>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <span aria-hidden="true" class="symbol green">
+                            &checkmark;
+                        </span>
+                        <div>
+                            <strong id="concluidas">
+                                1
+                            </strong>
+                            <small>
+                                Conclu&iacute;das
+                            </small>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <span aria-hidden="true" class="symbol">
+                            &star;
+                        </span>
+                        <div>
+                            <strong>
+                                86 pts
+                            </strong>
+                            <small>
+                                Pontos obtidos
+                            </small>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <span aria-hidden="true" class="symbol">
+                            ♧
+                        </span>
+                        <div>
+                            <strong>
+                                430 pts
+                            </strong>
+                            <small>
+                                Pontos dispon&iacute;veis
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                <div aria-label="Filtrar atividades" class="choices">
+                    <button aria-pressed="true" data-filter="todas" type="button">
+                        Todas
+                    </button>
+                    <button aria-pressed="false" data-filter="pendentes" type="button">
+                        Pendentes
+                    </button>
+                    <button aria-pressed="false" data-filter="concluidas" type="button">
+                        Conclu&iacute;das
+                    </button>
+                </div>
+                <div id="activity-list">
+                </div>
+                <p id="feedback" role="status">
+                </p>
+                <p class="demo-note">
+                    Dados demonstrativos. As marca&ccedil;&otilde;es ficam apenas neste navegador. Selecionar um arquivo n&atilde;o realiza uma entrega &agrave; escola.
+                </p>
+                <noscript>
+                    Ative o JavaScript para visualizar as atividades e usar os filtros.
+                </noscript>
+            </div>
+        </main>
+    </body>
+</html>
