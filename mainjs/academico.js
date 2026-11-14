@@ -719,3 +719,173 @@ initSchedule();
 
     renderAttendance();
 })();
+
+/* ==========================================================================
+   COMENTÁRIO: INÍCIO DA PARTE DE NOTAS — MÓDULO JAVASCRIPT DE NOTAS
+   ========================================================================== */
+(function initGrades() {
+    const root = document.querySelector('.grades-page');
+    if (!root) return;
+
+    // Dados ilustrativos dos bimestres (o 2º bimestre reproduz exatamente a imagem PaginaNota.png)
+    const termsData = {
+        1: {
+            termLabel: '1º Bimestre',
+            subjects: [
+                { name: 'Matemática', grade: 8.0, classAverage: 7.0, color: '#5046e5' },
+                { name: 'Português', grade: 8.5, classAverage: 7.5, color: '#00a6c7' },
+                { name: 'História', grade: 7.2, classAverage: 7.0, color: '#f59e0b' },
+                { name: 'Física', grade: 7.0, classAverage: 6.8, color: '#10b981' },
+                { name: 'Química', grade: 6.5, classAverage: 6.6, color: '#ef4444' },
+                { name: 'Inglês', grade: 8.2, classAverage: 7.4, color: '#8b5cf6' },
+                { name: 'Biologia', grade: 7.5, classAverage: 7.0, color: '#f97316' },
+                { name: 'Geografia', grade: 7.8, classAverage: 7.2, color: '#0ea5e9' }
+            ]
+        },
+        2: {
+            termLabel: '2º Bimestre',
+            subjects: [
+                { name: 'Matemática', grade: 8.5, classAverage: 7.2, color: '#5046e5' },
+                { name: 'Português', grade: 9.0, classAverage: 7.8, color: '#00a6c7' },
+                { name: 'História', grade: 6.8, classAverage: 7.0, color: '#f59e0b' },
+                { name: 'Física', grade: 7.4, classAverage: 6.9, color: '#10b981' },
+                { name: 'Química', grade: 5.9, classAverage: 6.5, color: '#ef4444' },
+                { name: 'Inglês', grade: 8.8, classAverage: 7.5, color: '#8b5cf6' },
+                { name: 'Biologia', grade: 7.1, classAverage: 7.0, color: '#f97316' },
+                { name: 'Geografia', grade: 8.2, classAverage: 7.3, color: '#0ea5e9' }
+            ]
+        },
+        3: {
+            termLabel: '3º Bimestre',
+            subjects: [
+                { name: 'Matemática', grade: 8.7, classAverage: 7.3, color: '#5046e5' },
+                { name: 'Português', grade: 9.2, classAverage: 7.9, color: '#00a6c7' },
+                { name: 'História', grade: 7.5, classAverage: 7.1, color: '#f59e0b' },
+                { name: 'Física', grade: 7.8, classAverage: 7.0, color: '#10b981' },
+                { name: 'Química', grade: 6.8, classAverage: 6.7, color: '#ef4444' },
+                { name: 'Inglês', grade: 9.0, classAverage: 7.6, color: '#8b5cf6' },
+                { name: 'Biologia', grade: 7.4, classAverage: 7.1, color: '#f97316' },
+                { name: 'Geografia', grade: 8.5, classAverage: 7.4, color: '#0ea5e9' }
+            ]
+        },
+        4: {
+            termLabel: '4º Bimestre',
+            subjects: [
+                { name: 'Matemática', grade: 8.9, classAverage: 7.4, color: '#5046e5' },
+                { name: 'Português', grade: 9.4, classAverage: 8.0, color: '#00a6c7' },
+                { name: 'História', grade: 7.8, classAverage: 7.2, color: '#f59e0b' },
+                { name: 'Física', grade: 8.0, classAverage: 7.2, color: '#10b981' },
+                { name: 'Química', grade: 7.2, classAverage: 6.8, color: '#ef4444' },
+                { name: 'Inglês', grade: 9.2, classAverage: 7.8, color: '#8b5cf6' },
+                { name: 'Biologia', grade: 8.0, classAverage: 7.3, color: '#f97316' },
+                { name: 'Geografia', grade: 8.8, classAverage: 7.5, color: '#0ea5e9' }
+            ]
+        }
+    };
+
+    let currentTerm = 2; // Padrão selecionado correspondente à imagem PaginaNota.png
+
+    const termLabelEl = root.querySelector('#grades-term-label');
+    const overallAverageEl = root.querySelector('#grades-overall-average');
+    const aboveAverageEl = root.querySelector('#grades-above-average');
+    const attentionCountEl = root.querySelector('#grades-attention-count');
+    const tableBodyEl = root.querySelector('#grades-table-body');
+    const visualGridEl = root.querySelector('#visual-performance-grid');
+    const termButtons = root.querySelectorAll('[data-grade-term]');
+
+    function renderGrades() {
+        const data = termsData[currentTerm];
+        if (!data) return;
+
+        // Atualiza o subtítulo
+        if (termLabelEl) {
+            termLabelEl.textContent = data.termLabel;
+        }
+
+        const subjects = data.subjects;
+        const totalSubjects = subjects.length;
+
+        // Cálculos métricos
+        const sumGrades = subjects.reduce((sum, item) => sum + item.grade, 0);
+        const overallAvg = (sumGrades / totalSubjects).toFixed(1);
+        const aboveAvgCount = subjects.filter((item) => item.grade >= 7.0).length;
+        const attentionCount = subjects.filter((item) => item.grade < 7.0).length;
+
+        if (overallAverageEl) {
+            overallAverageEl.textContent = overallAvg;
+        }
+        if (aboveAverageEl) {
+            aboveAverageEl.textContent = `${aboveAvgCount}/${totalSubjects}`;
+        }
+        if (attentionCountEl) {
+            attentionCountEl.textContent = `${attentionCount} ${attentionCount === 1 ? 'matéria' : 'matérias'}`;
+        }
+
+        // Renderiza a tabela de notas
+        if (tableBodyEl) {
+            tableBodyEl.innerHTML = subjects.map((sub) => {
+                const isApproved = sub.grade >= 7.0;
+                const gradeClass = isApproved ? 'grades-val-good' : 'grades-val-warn';
+                const statusBadgeClass = isApproved ? 'grades-badge-approved' : 'grades-badge-attention';
+                const statusText = isApproved ? 'Aprovado' : 'Atenção';
+                const progressWidth = Math.min(100, Math.max(0, (sub.grade / 10) * 100));
+
+                return `
+                    <tr>
+                        <td>
+                            <div class="grades-subject-cell">
+                                <span class="grades-subject-dot" style="background-color: ${sub.color};"></span>
+                                <span class="grades-subject-name">${sub.name}</span>
+                            </div>
+                        </td>
+                        <td><span class="grades-val ${gradeClass}">${sub.grade.toFixed(1)}</span></td>
+                        <td><span class="grades-val-avg">${sub.classAverage.toFixed(1)}</span></td>
+                        <td>
+                            <div class="grades-progress-bar">
+                                <div class="grades-progress-fill" style="width: ${progressWidth}%; background-color: ${sub.color};"></div>
+                            </div>
+                        </td>
+                        <td class="grades-status-cell">
+                            <span class="grades-badge ${statusBadgeClass}">${statusText}</span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Renderiza o painel "Desempenho Visual" (círculos com notas)
+        if (visualGridEl) {
+            visualGridEl.innerHTML = subjects.map((sub) => {
+                return `
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: ${sub.color};">
+                            <span>${sub.grade.toFixed(1)}</span>
+                        </div>
+                        <span class="visual-subject-label">${sub.name}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+    }
+
+    // Configura os botões de seleção de bimestre
+    termButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const term = Number(btn.dataset.gradeTerm);
+            if (!termsData[term]) return;
+
+            currentTerm = term;
+            termButtons.forEach((b) => {
+                b.setAttribute('aria-pressed', String(b === btn));
+            });
+
+            renderGrades();
+        });
+    });
+
+    // Renderiza inicialmente
+    renderGrades();
+})();
+/* ==========================================================================
+   FIM DA PARTE DE NOTAS — JAVASCRIPT
+   ========================================================================== */

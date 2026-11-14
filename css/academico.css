@@ -801,3 +801,343 @@
         padding: 4px 16px;
     }
 }
+
+/* ==========================================================================
+   COMENTÁRIO: INÍCIO DA PARTE DE NOTAS — ESTILOS DA TELA DE NOTAS
+   ========================================================================== */
+.grades-page .grades-header {
+    margin-bottom: 2px;
+}
+
+.grades-page .grades-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 14px;
+}
+
+.grades-page .grades-metric-card {
+    border: 1px solid #dce4f0;
+    border-radius: 16px;
+    background: #fff;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.grades-page .grades-metric-card.grades-term-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 8px;
+    min-width: 170px;
+}
+
+.grades-page .grades-metric-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.grades-page .grades-metric-icon.icon-purple {
+    background: #f1f0fe;
+    color: #6366f1;
+}
+
+.grades-page .grades-metric-icon.icon-green {
+    background: #dcfce7;
+    color: #10b981;
+}
+
+.grades-page .grades-metric-icon.icon-amber {
+    background: #fef3c7;
+    color: #f59e0b;
+}
+
+.grades-page .grades-metric-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.grades-page .grades-metric-label {
+    display: block;
+    color: #64748b;
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.grades-page .grades-metric-value {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+
+.grades-page .grades-term-buttons {
+    display: flex;
+    gap: 6px;
+}
+
+.grades-page .grades-term-buttons button {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #dce4f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.grades-page .grades-term-buttons button:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+}
+
+.grades-page .grades-term-buttons button[aria-pressed="true"] {
+    color: #fff;
+    background: #5046e5;
+    border-color: #5046e5;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(80, 70, 229, 0.3);
+}
+
+/* Painel da Tabela de Notas */
+.grades-page .grades-panel {
+    background: #fff;
+    border: 1px solid #dce4f0;
+    border-radius: 18px;
+    padding: 22px 28px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.grades-page .grades-table-wrap {
+    overflow-x: auto;
+}
+
+.grades-page .grades-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+    min-width: 640px;
+}
+
+.grades-page .grades-table th {
+    padding: 8px 14px 18px 14px;
+    color: #8a99ad;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    text-align: left;
+    border: none;
+}
+
+.grades-page .grades-table th.th-subject {
+    padding-left: 8px;
+    width: 25%;
+}
+
+.grades-page .grades-table th.th-grade {
+    width: 12%;
+}
+
+.grades-page .grades-table th.th-average {
+    width: 14%;
+}
+
+.grades-page .grades-table th.th-progress {
+    width: 34%;
+}
+
+.grades-page .grades-table th.th-status {
+    width: 15%;
+    text-align: right;
+    padding-right: 14px;
+}
+
+.grades-page .grades-table td {
+    padding: 13px 14px;
+    vertical-align: middle;
+    border: none;
+}
+
+.grades-page .grades-table tr:hover td {
+    background-color: #fcfdfe;
+}
+
+.grades-page .grades-subject-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 8px;
+}
+
+.grades-page .grades-subject-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.grades-page .grades-subject-name {
+    font-weight: 600;
+    color: #0f172a;
+    font-size: 14px;
+}
+
+.grades-page .grades-val {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.grades-page .grades-val-good {
+    color: #10b981;
+}
+
+.grades-page .grades-val-warn {
+    color: #f59e0b;
+}
+
+.grades-page .grades-val-avg {
+    color: #64748b;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.grades-page .grades-progress-bar {
+    width: 100%;
+    max-width: 260px;
+    height: 6px;
+    background: #e8edf5;
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.grades-page .grades-progress-fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.35s ease;
+}
+
+.grades-page .grades-status-cell {
+    text-align: right;
+    padding-right: 14px;
+}
+
+.grades-page .grades-badge {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 9999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+}
+
+.grades-page .grades-badge-approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.grades-page .grades-badge-attention {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* Painel Desempenho Visual */
+.grades-page .visual-performance-panel {
+    padding: 22px 28px;
+}
+
+.grades-page .visual-performance-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 22px;
+}
+
+.grades-page .visual-performance-grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+}
+
+.grades-page .visual-circle-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 68px;
+    flex-shrink: 0;
+}
+
+.grades-page .visual-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #fff;
+    border-width: 4.5px;
+    border-style: solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    transition: transform 0.2s ease, border-color 0.3s ease;
+}
+
+.grades-page .visual-circle:hover {
+    transform: scale(1.06);
+}
+
+.grades-page .visual-subject-label {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Responsividade de Notas */
+@media (max-width: 1100px) {
+    .grades-page .grades-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 680px) {
+    .grades-page .grades-summary {
+        grid-template-columns: 1fr;
+    }
+    .grades-page .grades-panel {
+        padding: 18px 16px;
+    }
+    .grades-page .visual-performance-grid {
+        gap: 16px;
+    }
+}
+/* ==========================================================================
+   FIM DA PARTE DE NOTAS — ESTILOS
+   ========================================================================== */
