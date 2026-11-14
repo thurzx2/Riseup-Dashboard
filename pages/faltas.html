@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faltas | Educa+</title>
+    <link rel="icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/academico.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="../mainjs/academico.js" defer></script>
+</head>
+<body class="academic-page attendance-page">
+    <a class="skip-link" href="#attendance-content">Pular para o conteúdo</a>
+    <aside class="sidebar">
+        <div class="user-profile">
+            <div class="avatar">LA</div>
+            <div>
+                <h3>Lucas Almeida</h3>
+                <p>2º Ano - Turma B</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="inicio.html"><i class="ph ph-house"></i> Início</a>
+            <a href="notificacoes.html"><i class="ph ph-bell"></i> Notificações</a>
+            <a href="#"><i class="ph ph-gear"></i> Configurações</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <span>Faltas</span>
+        </header>
+        <div class="content-wrapper" id="attendance-content" tabindex="-1">
+            <div>
+                <h1>Faltas</h1>
+                <p class="subtitle">Frequência e presença · <span id="attendance-term-label">2º Bimestre</span></p>
+            </div>
+
+            <section class="attendance-summary" aria-label="Resumo de frequência">
+                <div class="attendance-metric">
+                    <span class="attendance-icon attendance-good" aria-hidden="true">✓</span>
+                    <div><span class="attendance-label">Presença geral</span><strong id="attendance-average">—</strong></div>
+                </div>
+                <div class="attendance-metric">
+                    <span class="attendance-icon attendance-warning" aria-hidden="true">!</span>
+                    <div><span class="attendance-label">Total de faltas</span><strong id="attendance-total">—</strong></div>
+                </div>
+                <div class="attendance-metric">
+                    <span class="attendance-icon attendance-danger" aria-hidden="true">×</span>
+                    <div><span class="attendance-label">Em risco</span><strong id="attendance-risk">—</strong></div>
+                </div>
+                <div class="attendance-term">
+                    <span class="attendance-label" id="attendance-term-title">Bimestre</span>
+                    <div class="attendance-term-buttons" role="group" aria-labelledby="attendance-term-title">
+                        <button type="button" data-attendance-term="1" aria-pressed="false" aria-label="1º bimestre">1</button>
+                        <button type="button" data-attendance-term="2" aria-pressed="true" aria-label="2º bimestre">2</button>
+                        <button type="button" data-attendance-term="3" aria-pressed="false" aria-label="3º bimestre">3</button>
+                        <button type="button" data-attendance-term="4" aria-pressed="false" aria-label="4º bimestre">4</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="attendance-panel" aria-labelledby="attendance-subject-title">
+                <div class="attendance-panel-heading">
+                    <h2 id="attendance-subject-title">Frequência por Disciplina</h2>
+                    <div class="attendance-legend" aria-label="Faixas de frequência">
+                        <span><i class="attendance-dot attendance-green-dot" aria-hidden="true"></i> ≥ 90%</span>
+                        <span><i class="attendance-dot attendance-amber-dot" aria-hidden="true"></i> 75–89%</span>
+                        <span><i class="attendance-dot attendance-red-dot" aria-hidden="true"></i> &lt; 75%</span>
+                    </div>
+                </div>
+                <div class="attendance-table-wrap" tabindex="0" role="region" aria-label="Tabela de frequência, role horizontalmente em telas pequenas">
+                    <table class="attendance-table">
+                        <caption class="attendance-sr-only">Frequência, ausências e situação por disciplina</caption>
+                        <thead class="attendance-sr-only">
+                            <tr><th scope="col">Disciplina</th><th scope="col">Barra de frequência</th><th scope="col">Presença</th><th scope="col">Faltas</th><th scope="col">Limite demonstrativo</th><th scope="col">Situação</th></tr>
+                        </thead>
+                        <tbody id="attendance-subjects"></tbody>
+                    </table>
+                </div>
+                <p class="attendance-empty" id="attendance-empty" hidden>Não há dados demonstrativos para este bimestre.</p>
+            </section>
+
+            <section class="attendance-panel attendance-records" aria-labelledby="attendance-records-title">
+                <div class="attendance-panel-heading">
+                    <div>
+                        <h2 id="attendance-records-title">Registros recentes</h2>
+                        <p>Encontrou um registro incorreto? Envie uma contestação para a secretaria.</p>
+                    </div>
+                    <span class="attendance-deadline">Prazo: 5 dias úteis</span>
+                </div>
+                <ul id="attendance-record-list" class="attendance-record-list"></ul>
+            </section>
+            <p id="attendance-feedback" class="attendance-feedback" role="status"></p>
+            <p class="demo-note">Demonstração do protótipo: dados, limites e prazo são ilustrativos. Contestações são simuladas neste navegador e não são enviadas à secretaria.</p>
+            <noscript>Ative o JavaScript para consultar as faltas e selecionar o bimestre.</noscript>
+        </div>
+    </main>
+
+    <dialog id="attendance-dialog" class="attendance-dialog" aria-labelledby="attendance-dialog-title" aria-describedby="attendance-dialog-note">
+        <form id="attendance-contest-form">
+            <h2 id="attendance-dialog-title">Contestar falta</h2>
+            <p id="attendance-selected-record"></p>
+            <label for="attendance-reason">Motivo da contestação</label>
+            <textarea id="attendance-reason" name="reason" rows="4" minlength="10" maxlength="1000" required placeholder="Explique o ocorrido em pelo menos 10 caracteres."></textarea>
+            <p id="attendance-dialog-note">Simulação: o texto não será armazenado nem enviado. Apenas o status será salvo neste navegador.</p>
+            <div class="attendance-dialog-actions">
+                <button type="button" id="attendance-cancel">Cancelar</button>
+                <button type="submit" class="attendance-submit">Simular contestação</button>
+            </div>
+        </form>
+    </dialog>
+</body>
+</html>
