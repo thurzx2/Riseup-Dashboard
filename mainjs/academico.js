@@ -544,23 +544,17 @@ initSchedule();
             ]
         },
         2: { subjects, records },
+        // Períodos futuros: somente disciplinas, sem informações acadêmicas.
         3: {
-            subjects: createDemoSubjects([2, 1, 4, 3, 7, 1, 2, 1]),
-            records: [
-                { id: 'b3-qui-2310', subject: 'Química', lesson: '2ª aula', date: '23/10/2026', iso: '2026-10-23' },
-                { id: 'b3-fis-2110', subject: 'Física', lesson: '1ª aula', date: '21/10/2026', iso: '2026-10-21', pending: true },
-                { id: 'b3-his-1910', subject: 'História', lesson: '4ª aula', date: '19/10/2026', iso: '2026-10-19' }
-            ]
+            subjects: subjects.map(({ name, color }) => ({ name, color })),
+            records: []
         },
         4: {
-            subjects: createDemoSubjects([1, 0, 2, 1, 3, 0, 1, 1]),
-            records: [
-                { id: 'b4-qui-1211', subject: 'Química', lesson: '2ª aula', date: '12/11/2026', iso: '2026-11-12' },
-                { id: 'b4-bio-1111', subject: 'Biologia', lesson: '3ª aula', date: '11/11/2026', iso: '2026-11-11' },
-                { id: 'b4-mat-1011', subject: 'Matemática', lesson: '1ª aula', date: '10/11/2026', iso: '2026-11-10' }
-            ]
+            subjects: subjects.map(({ name, color }) => ({ name, color })),
+            records: []
         }
     };
+    const currentAcademicTerm = 2;
     const allRecords = Object.values(terms).flatMap((term) => term.records);
 
     const storageKey = 'educa-faltas-contestacoes-demo-v1';
@@ -596,6 +590,10 @@ initSchedule();
     }
 
     function renderRecords() {
+        if (currentTerm > currentAcademicTerm) {
+            recordList.innerHTML = '';
+            return;
+        }
         const currentRecords = terms[currentTerm]?.records || [];
         if (currentRecords.length === 0) {
             recordList.innerHTML = '<li class="attendance-empty">Nenhum registro disponível neste bimestre.</li>';
@@ -620,6 +618,27 @@ initSchedule();
     }
 
     function renderAttendance() {
+        if (currentTerm > currentAcademicTerm) {
+            // Campos vazios não representam zero faltas ou frequência de 0%.
+            ['#attendance-average', '#attendance-total', '#attendance-risk'].forEach((selector) => {
+                root.querySelector(selector).textContent = '';
+            });
+            root.querySelector('#attendance-term-label').textContent = `${currentTerm}º Bimestre`;
+            root.querySelector('#attendance-empty').hidden = true;
+            root.querySelector('.attendance-table-wrap').hidden = false;
+            tableBody.innerHTML = terms[currentTerm].subjects.map((subject) => `
+                <tr style="--subject-color: ${subject.color}">
+                    <th scope="row"><span class="attendance-dot" aria-hidden="true"></span>${subject.name}</th>
+                    <td aria-label="Ainda não disponível"></td>
+                    <td class="attendance-percent" aria-label="Ainda não disponível"></td>
+                    <td aria-label="Ainda não disponível"></td>
+                    <td class="attendance-limit" aria-label="Ainda não disponível"></td>
+                    <td aria-label="Ainda não disponível"></td>
+                </tr>
+            `).join('');
+            renderRecords();
+            return;
+        }
         const data = terms[currentTerm]?.subjects || [];
         const available = data.length > 0;
         // Sem número de aulas por matéria, a presença geral é a média simples do exemplo.
@@ -662,6 +681,10 @@ initSchedule();
                 item.setAttribute('aria-pressed', String(item === button));
             });
             renderAttendance();
+            if (currentTerm > currentAcademicTerm) {
+                feedback.textContent = `${currentTerm}º bimestre ainda não iniciado. Informações não disponíveis.`;
+                return;
+            }
             const data = terms[currentTerm].subjects;
             const total = data.reduce((sum, subject) => sum + subject.absences, 0);
             feedback.textContent = `${currentTerm}º bimestre: ${data.length} disciplinas e ${total} faltas. Dados demonstrativos.`;
@@ -669,6 +692,7 @@ initSchedule();
     });
 
     recordList.addEventListener('click', (event) => {
+        if (currentTerm > currentAcademicTerm) return;
         const button = event.target.closest('[data-contest]');
         if (!button) return;
         selectedRecord = terms[currentTerm].records.find((record) => record.id === button.dataset.contest);
@@ -755,33 +779,14 @@ initSchedule();
                 { name: 'Geografia', grade: 8.2, classAverage: 7.3, color: '#0ea5e9' }
             ]
         },
-        3: {
-            termLabel: '3º Bimestre',
-            subjects: [
-                { name: 'Matemática', grade: 8.7, classAverage: 7.3, color: '#5046e5' },
-                { name: 'Português', grade: 9.2, classAverage: 7.9, color: '#00a6c7' },
-                { name: 'História', grade: 7.5, classAverage: 7.1, color: '#f59e0b' },
-                { name: 'Física', grade: 7.8, classAverage: 7.0, color: '#10b981' },
-                { name: 'Química', grade: 6.8, classAverage: 6.7, color: '#ef4444' },
-                { name: 'Inglês', grade: 9.0, classAverage: 7.6, color: '#8b5cf6' },
-                { name: 'Biologia', grade: 7.4, classAverage: 7.1, color: '#f97316' },
-                { name: 'Geografia', grade: 8.5, classAverage: 7.4, color: '#0ea5e9' }
-            ]
-        },
-        4: {
-            termLabel: '4º Bimestre',
-            subjects: [
-                { name: 'Matemática', grade: 8.9, classAverage: 7.4, color: '#5046e5' },
-                { name: 'Português', grade: 9.4, classAverage: 8.0, color: '#00a6c7' },
-                { name: 'História', grade: 7.8, classAverage: 7.2, color: '#f59e0b' },
-                { name: 'Física', grade: 8.0, classAverage: 7.2, color: '#10b981' },
-                { name: 'Química', grade: 7.2, classAverage: 6.8, color: '#ef4444' },
-                { name: 'Inglês', grade: 9.2, classAverage: 7.8, color: '#8b5cf6' },
-                { name: 'Biologia', grade: 8.0, classAverage: 7.3, color: '#f97316' },
-                { name: 'Geografia', grade: 8.8, classAverage: 7.5, color: '#0ea5e9' }
-            ]
-        }
+        3: { termLabel: '3º Bimestre', subjects: [] },
+        4: { termLabel: '4º Bimestre', subjects: [] }
     };
+    const currentAcademicTerm = 2;
+    // Reutiliza somente nomes e cores, nunca notas dos períodos anteriores.
+    [3, 4].forEach((term) => {
+        termsData[term].subjects = termsData[2].subjects.map(({ name, color }) => ({ name, color }));
+    });
 
     let currentTerm = 2; // Padrão selecionado correspondente à imagem PaginaNota.png
 
@@ -800,6 +805,39 @@ initSchedule();
         // Atualiza o subtítulo
         if (termLabelEl) {
             termLabelEl.textContent = data.termLabel;
+        }
+
+        if (currentTerm > currentAcademicTerm) {
+            [overallAverageEl, aboveAverageEl, attentionCountEl].forEach((element) => {
+                if (element) element.textContent = '';
+            });
+            if (tableBodyEl) {
+                tableBodyEl.innerHTML = data.subjects.map((subject) => `
+                    <tr>
+                        <td>
+                            <div class="grades-subject-cell">
+                                <span class="grades-subject-dot" style="background-color: ${subject.color};"></span>
+                                <span class="grades-subject-name">${subject.name}</span>
+                            </div>
+                        </td>
+                        <td aria-label="Ainda não disponível"></td>
+                        <td aria-label="Ainda não disponível"></td>
+                        <td aria-label="Ainda não disponível"></td>
+                        <td class="grades-status-cell" aria-label="Ainda não disponível"></td>
+                    </tr>
+                `).join('');
+            }
+            if (visualGridEl) {
+                visualGridEl.innerHTML = data.subjects.map((subject) => `
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: ${subject.color};" aria-label="Nota ainda não disponível">
+                            <span></span>
+                        </div>
+                        <span class="visual-subject-label">${subject.name}</span>
+                    </div>
+                `).join('');
+            }
+            return;
         }
 
         const subjects = data.subjects;
