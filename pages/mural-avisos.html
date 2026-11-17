@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mural de Avisos - Educa+</title>
+
+    <link rel="icon" type="image/x-icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mural.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="user-profile">
+            <div class="avatar">LA</div>
+            <div>
+                <h3>Lucas Almeida</h3>
+                <p>2º Ano - Turma B</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Navegação principal">
+
+    <a href="inicio.html">
+        <i class="ph ph-house"></i> Início
+    </a>
+
+    <a href="notificacoes.html">
+        <i class="ph ph-bell"></i> Notificações
+    </a>
+
+    <a href="#">
+        <i class="ph ph-gear"></i> Configurações
+    </a>
+
+</nav>
+
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="top-header mural-top-header">
+
+            <div>
+                <p class="mural-eyebrow">
+                    EDUCA+ • CENTRAL ESCOLAR
+                </p>
+
+                <h1>Mural de Avisos</h1>
+
+                <p class="mural-subtitle">
+                    Fique por dentro dos comunicados da escola, coordenação e professores.
+                </p>
+            </div>
+
+        </header>
+
+        <section class="mural-content">
+
+            <div class="mural-highlight">
+
+                <div class="mural-highlight-icon">
+                    <i class="ph ph-megaphone"></i>
+                </div>
+
+                <div>
+                    <span class="mural-highlight-label">
+                        CENTRAL DE COMUNICADOS
+                    </span>
+
+                    <h2>
+                        Informação importante para sua rotina escolar.
+                    </h2>
+
+                    <p>
+                        Consulte os avisos e acompanhe prazos, eventos e orientações.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="mural-toolbar">
+
+                <div class="mural-section-title">
+                    <h2>Todos os comunicados</h2>
+
+                    <span id="noticeCount"
+                          class="notice-count"
+                          aria-live="polite">
+                        0 avisos
+                    </span>
+                </div>
+
+                <div class="mural-controls">
+
+                    <label class="mural-search">
+                        <i class="ph ph-magnifying-glass"></i>
+
+                        <input
+                            id="noticeSearch"
+                            type="search"
+                            placeholder="Buscar comunicado..."
+                            aria-label="Buscar comunicado">
+                    </label>
+
+                    <label class="mural-filter-label" for="noticeFilter">
+                        Categoria
+                    </label>
+
+                    <select id="noticeFilter" class="mural-select">
+                        <option value="todos">Todas</option>
+                        <option value="geral">Geral</option>
+                        <option value="academico">Acadêmico</option>
+                        <option value="eventos">Eventos</option>
+                        <option value="administrativo">Administrativo</option>
+                    </select>
+
+                </div>
+            </div>
+
+            <div id="noticeList"
+                 class="notice-list"
+                 aria-live="polite">
+
+                <article class="notice-card notice-featured"
+                         data-category="academico"
+                         data-search="calendário avaliações provas atividades calendário acadêmico">
+
+                    <div class="notice-card-top">
+
+                        <span class="notice-category category-academico">
+                            <i class="ph ph-book-open"></i> Acadêmico
+                        </span>
+
+                        <span class="notice-date">
+                            <i class="ph ph-calendar-blank"></i>
+                            17 de novembro de 2026
+                        </span>
+
+                    </div>
+
+                    <div class="notice-card-body">
+
+                        <div class="notice-title-line">
+                            <h3>Calendário de avaliações</h3>
+
+                            <span class="notice-pin">
+                                <i class="ph ph-push-pin-fill"></i> Destaque
+                            </span>
+                        </div>
+
+                        <p>
+                            Consulte o calendário de avaliações com atenção e organize seus estudos.
+                            Em caso de dúvidas sobre datas ou conteúdos, procure o professor responsável pela disciplina.
+                        </p>
+
+                    </div>
+
+                    <div class="notice-card-footer">
+
+                        <span>
+                            <i class="ph ph-user-circle"></i>
+                            Coordenação pedagógica
+                        </span>
+
+                        <button type="button"
+                                class="notice-read-btn"
+                                aria-pressed="false">
+                            Marcar como lido
+                        </button>
+
+                    </div>
+                </article>
+
+                <article class="notice-card"
+                         data-category="eventos"
+                         data-search="evento atividades culturais participação comunidade escolar">
+
+                    <div class="notice-card-top">
+
+                        <span class="notice-category category-eventos">
+                            <i class="ph ph-confetti"></i> Eventos
+                        </span>
+
+                        <span class="notice-date">
+                            <i class="ph ph-calendar-blank"></i>
+                            12 de novembro de 2026
+                        </span>
+
+                    </div>
+
+                    <div class="notice-card-body">
+
+                        <h3>Programação de atividades escolares</h3>
+
+                        <p>
+                            A escola está organizando atividades para a comunidade escolar.
+                            Fique atento aos próximos comunicados para conferir a programação,
+                            os horários e as orientações de participação.
+                        </p>
+
+                    </div>
+
+                    <div class="notice-card-footer">
+
+                        <span>
+                            <i class="ph ph-user-circle"></i>
+                            Direção escolar
+                        </span>
+
+                        <button type="button"
+                                class="notice-read-btn"
+                                aria-pressed="false">
+                            Marcar como lido
+                        </button>
+
+                    </div>
+                </article>
+
+                <article class="notice-card"
+                         data-category="administrativo"
+                         data-search="documentos secretaria atualização cadastro dados">
+
+                    <div class="notice-card-top">
+
+                        <span class="notice-category category-administrativo">
+                            <i class="ph ph-files"></i> Administrativo
+                        </span>
+
+                        <span class="notice-date">
+                            <i class="ph ph-calendar-blank"></i>
+                            05 de novembro de 2026
+                        </span>
+
+                    </div>
+
+                    <div class="notice-card-body">
+
+                        <h3>Atualização de dados cadastrais</h3>
+
+                        <p>
+                            Os alunos e responsáveis devem manter os dados cadastrais atualizados.
+                            Para corrigir ou atualizar alguma informação, entre em contato com a secretaria da escola.
+                        </p>
+
+                    </div>
+
+                    <div class="notice-card-footer">
+
+                        <span>
+                            <i class="ph ph-user-circle"></i>
+                            Secretaria escolar
+                        </span>
+
+                        <button type="button"
+                                class="notice-read-btn"
+                                aria-pressed="false">
+                            Marcar como lido
+                        </button>
+
+                    </div>
+                </article>
+
+                <article class="notice-card"
+                         data-category="geral"
+                         data-search="biblioteca livros empréstimo devolução funcionamento">
+
+                    <div class="notice-card-top">
+
+                        <span class="notice-category category-geral">
+                            <i class="ph ph-info"></i> Geral
+                        </span>
+
+                        <span class="notice-date">
+                            <i class="ph ph-calendar-blank"></i>
+                            29 de outubro de 2026
+                        </span>
+
+                    </div>
+
+                    <div class="notice-card-body">
+
+                        <h3>Funcionamento da biblioteca</h3>
+
+                        <p>
+                            A biblioteca permanece disponível para consultas e empréstimos durante
+                            o horário de funcionamento da escola. Lembre-se de respeitar os prazos
+                            de devolução dos materiais.
+                        </p>
+
+                    </div>
+
+                    <div class="notice-card-footer">
+
+                        <span>
+                            <i class="ph ph-user-circle"></i>
+                            Equipe escolar
+                        </span>
+
+                        <button type="button"
+                                class="notice-read-btn"
+                                aria-pressed="false">
+                            Marcar como lido
+                        </button>
+
+                    </div>
+                </article>
+
+            </div>
+
+            <div id="emptyNotices" class="empty-notices" hidden>
+
+                <i class="ph ph-magnifying-glass"></i>
+
+                <h3>Nenhum aviso encontrado</h3>
+
+                <p>
+                    Tente buscar por outro termo ou selecionar uma categoria diferente.
+                </p>
+
+            </div>
+
+            <p class="mural-demo-note">
+                <i class="ph ph-info"></i>
+                Comunicados demonstrativos para apresentação do protótipo.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="../mainjs/mural.js"></script>
+
+</body>
+</html>

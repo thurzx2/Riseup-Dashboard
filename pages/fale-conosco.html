@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fale Conosco | Educa+</title>
+    <link rel="icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/academico.css">
+    <link rel="stylesheet" href="../css/fale-conosco.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="../mainjs/fale-conosco.js" defer></script>
+</head>
+<body class="academic-page contact-page">
+    <a class="skip-link" href="#fc-content">Pular para o conteúdo</a>
+    <aside class="sidebar">
+        <div class="user-profile">
+            <div class="avatar">LA</div>
+            <div>
+                <h3>Lucas Almeida</h3>
+                <p>2º Ano - Turma B</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="inicio.html"><i class="ph ph-house"></i> Início</a>
+            <a href="notificacoes.html"><i class="ph ph-bell"></i> Notificações</a>
+            <a href="#"><i class="ph ph-gear"></i> Configurações</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-header">
+            <span>Fale Conosco</span>
+        </header>
+
+        <div class="content-wrapper" id="fc-content" tabindex="-1">
+            <div>
+                <h1>Fale Conosco</h1>
+                <p class="subtitle">Mensagens e suporte · Envie sua dúvida, sugestão ou solicitação para a escola</p>
+            </div>
+
+            <div class="fc-layout">
+                <section class="fc-panel" aria-labelledby="fc-form-title">
+                    <h2 id="fc-form-title">Nova mensagem</h2>
+
+                    <form id="fc-form" class="fc-form" novalidate>
+                        <div class="fc-row">
+                            <div>
+                                <label for="fc-setor" class="fc-label">Setor</label>
+                                <select id="fc-setor" name="setor" class="custom-input" required>
+                                    <option value="">Selecione</option>
+                                    <option>Secretaria</option>
+                                    <option>Coordenação pedagógica</option>
+                                    <option>Professores</option>
+                                    <option>Financeiro</option>
+                                    <option>Suporte técnico</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="fc-assunto" class="fc-label">Assunto</label>
+                                <input id="fc-assunto" name="assunto" type="text" maxlength="80" class="custom-input" placeholder="Ex.: Segunda via do boletim" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="fc-mensagem" class="fc-label">Mensagem</label>
+                            <textarea id="fc-mensagem" name="mensagem" rows="6" maxlength="1000" class="custom-input" placeholder="Descreva sua solicitação com o máximo de detalhes." aria-describedby="fc-contador" required></textarea>
+                            <p id="fc-contador" class="fc-counter">0 / 1000</p>
+                        </div>
+
+                        <label class="fc-check">
+                            <input type="checkbox" name="copiaEmail">
+                            <span>Quero receber a resposta também por e-mail</span>
+                        </label>
+
+                        <p id="fc-erro" class="fc-error" role="alert" hidden></p>
+                        <p id="fc-sucesso" class="fc-success" role="status" hidden></p>
+
+                        <button type="submit" class="fc-submit"><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i> Enviar mensagem</button>
+                    </form>
+                </section>
+
+                <aside class="fc-side" aria-label="Informações de atendimento">
+                    <section class="fc-panel">
+                        <h2>Atendimento</h2>
+                        <ul class="fc-contacts">
+                            <li><i class="ph ph-clock" aria-hidden="true"></i><div><strong>Horário</strong><span>Seg. a sex., 7h às 17h</span></div></li>
+                            <li><i class="ph ph-phone" aria-hidden="true"></i><div><strong>Telefone</strong><span>(79) 3000-0000</span></div></li>
+                            <li><i class="ph ph-envelope-simple" aria-hidden="true"></i><div><strong>E-mail</strong><span>contato@educamais.edu.br</span></div></li>
+                            <li><i class="ph ph-map-pin" aria-hidden="true"></i><div><strong>Endereço</strong><span>Aracaju, SE</span></div></li>
+                        </ul>
+                        <p class="fc-note">Respondemos em até 2 dias úteis.</p>
+                    </section>
+                </aside>
+            </div>
+
+            <section class="fc-panel" aria-labelledby="fc-faq-title">
+                <h2 id="fc-faq-title">Perguntas frequentes</h2>
+                <div class="fc-faq">
+                    <details>
+                        <summary>Como solicito a segunda via do boletim?</summary>
+                        <p>Envie uma mensagem para a Secretaria com o assunto "Segunda via do boletim". O documento é disponibilizado em até 3 dias úteis.</p>
+                    </details>
+                    <details>
+                        <summary>Como justifico uma falta?</summary>
+                        <p>Na página Faltas, use a opção de contestação no registro desejado ou envie o atestado para a Secretaria.</p>
+                    </details>
+                    <details>
+                        <summary>Esqueci minha senha. O que faço?</summary>
+                        <p>Na tela de login, clique em "Esqueci minha senha". Se não receber o e-mail, fale com o Suporte técnico.</p>
+                    </details>
+                    <details>
+                        <summary>Como falar com um professor?</summary>
+                        <p>Escolha o setor "Professores" e informe a disciplina no assunto para a mensagem chegar ao docente certo.</p>
+                    </details>
+                </div>
+            </section>
+
+            <section class="fc-panel" aria-labelledby="fc-hist-title">
+                <div class="fc-panel-heading">
+                    <h2 id="fc-hist-title">Minhas mensagens</h2>
+                    <button type="button" id="fc-limpar" class="fc-ghost" hidden>Limpar histórico</button>
+                </div>
+                <ul id="fc-lista" class="fc-list"></ul>
+                <p id="fc-vazio" class="fc-empty">Você ainda não enviou nenhuma mensagem.</p>
+            </section>
+
+            <p class="demo-note">Demonstração do protótipo: as mensagens ficam salvas apenas neste navegador e não são enviadas à escola.</p>
+            <noscript>Ative o JavaScript para enviar mensagens.</noscript>
+        </div>
+    </main>
+</body>
+</html>
