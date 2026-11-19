@@ -134,3 +134,110 @@
     .fc-row { grid-template-columns: 1fr; }
     .fc-item { flex-direction: column; }
 }
+
+/* ============================================================
+   TEMA ESCURO — fale-conosco.css
+   ============================================================ */
+
+[data-theme="dark"] .fc-panel {
+    background: #1e2435;
+    border-color: #2d3348;
+}
+
+[data-theme="dark"] .fc-panel h2 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .fc-label {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .fc-counter {
+    color: #64748b;
+}
+
+[data-theme="dark"] .fc-check {
+    color: #cbd5e1;
+}
+
+[data-theme="dark"] .fc-submit {
+    background: #3730a3;
+}
+
+[data-theme="dark"] .fc-submit:hover {
+    background: #4338ca;
+}
+
+[data-theme="dark"] .fc-ghost {
+    background: #1e2435;
+    border-color: #2d3348;
+    color: #818cf8;
+}
+
+[data-theme="dark"] .fc-ghost:hover {
+    background: #252d42;
+}
+
+[data-theme="dark"] .fc-contacts i {
+    background: #1e2d4a;
+    color: #818cf8;
+}
+
+[data-theme="dark"] .fc-contacts strong {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .fc-contacts span,
+[data-theme="dark"] .fc-note {
+    color: #64748b;
+}
+
+[data-theme="dark"] .fc-faq details {
+    border-color: #2d3348;
+}
+
+[data-theme="dark"] .fc-faq details[open] {
+    background: #1a1f2e;
+}
+
+[data-theme="dark"] .fc-faq summary {
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .fc-faq p {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .fc-item {
+    border-color: #2d3348;
+}
+
+[data-theme="dark"] .fc-item h3 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .fc-item p,
+[data-theme="dark"] .fc-item .fc-msg {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .fc-badge {
+    background: #3b2e0a;
+    color: #fbbf24;
+}
+
+[data-theme="dark"] .fc-empty {
+    color: #64748b;
+}
+
+[data-theme="dark"] .fc-error {
+    background: #3b1a1a;
+    border-color: #7f1d1d;
+    color: #fca5a5;
+}
+
+[data-theme="dark"] .fc-success {
+    background: #0d2e1e;
+    border-color: #166534;
+    color: #6ee7b7;
+}

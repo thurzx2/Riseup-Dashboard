@@ -304,3 +304,113 @@ a {
     font-weight: 500;
     min-height: 14px;
 }
+
+/* ============================================================
+   TEMA ESCURO — style.css
+   Aplicado quando <html data-theme="dark">
+   ============================================================ */
+
+[data-theme="dark"] body {
+    background: #0f1117;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .top-header {
+    background: #1a1f2e;
+    border-bottom-color: #2d3348;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .top-header h1,
+[data-theme="dark"] .top-header h2 {
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .card {
+    background: #1e2435;
+    border-color: #2d3348;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .card h3 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .card p {
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .welcome-banner {
+    background: linear-gradient(135deg, #1e253c, #2a3454);
+}
+
+[data-theme="dark"] .notifications-header h2 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .notifications-list {
+    background: #1e2435;
+    border-color: #2d3348;
+}
+
+[data-theme="dark"] .notification-item {
+    border-bottom-color: #2d3348;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .notification-item:hover {
+    background: #252d42;
+}
+
+[data-theme="dark"] .notif-body h4 {
+    color: #f1f5f9;
+}
+
+[data-theme="dark"] .notif-body span {
+    color: #64748b;
+}
+
+[data-theme="dark"] .btn-mark-all {
+    background: #1e2435;
+    border-color: #2d3348;
+    color: #818cf8;
+}
+
+[data-theme="dark"] .btn-mark-all:hover {
+    background: #252d42;
+}
+
+[data-theme="dark"] .icon-blue {
+    background: #1e2d4a;
+    color: #818cf8;
+}
+
+[data-theme="dark"] .icon-red {
+    background: #3b1a1a;
+    color: #f87171;
+}
+
+[data-theme="dark"] .icon-yellow {
+    background: #3b2e0a;
+    color: #fbbf24;
+}
+
+[data-theme="dark"] .icon-gray {
+    background: #1e2435;
+    color: #94a3b8;
+}
+
+[data-theme="dark"] .custom-input {
+    background-color: #1e2435;
+    border-color: #2d3348;
+    color: #e2e8f0;
+}
+
+[data-theme="dark"] .custom-input:focus {
+    background-color: #252d42;
+    border-color: #6366f1;
+}

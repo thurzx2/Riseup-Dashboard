@@ -927,3 +927,293 @@ initSchedule();
 /* ==========================================================================
    FIM DA PARTE DE NOTAS — JAVASCRIPT
    ========================================================================== */
+
+/* ==========================================================================
+   TEMA CLARO E ESCURO / ACESSIBILIDADE / RESPONSIVIDADE / NOTIFICAÇÕES
+   ========================================================================== */
+
+// 1. GERENCIADOR DE TEMA CLARO E ESCURO
+(function initThemeManager() {
+    const STORAGE_KEY = 'educa-theme-preference';
+
+    function getPreferredTheme() {
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'dark' || saved === 'light') return saved;
+        } catch {
+            /* localStorage indisponível */
+        }
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light';
+    }
+
+    function applyTheme(theme) {
+        const isDark = theme === 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        if (document.body) {
+            document.body.classList.toggle('dark-theme', isDark);
+        }
+
+        const buttons = document.querySelectorAll('.theme-toggle-btn');
+        buttons.forEach((btn) => {
+            btn.setAttribute('aria-label', isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+            btn.setAttribute('title', isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro');
+            btn.setAttribute('aria-pressed', String(isDark));
+
+            const icon = btn.querySelector('i');
+            if (icon) {
+                icon.className = isDark ? 'ph ph-sun' : 'ph ph-moon';
+            }
+            const text = btn.querySelector('.theme-text');
+            if (text) {
+                text.textContent = isDark ? 'Tema Claro' : 'Tema Escuro';
+            }
+        });
+
+        try {
+            localStorage.setItem(STORAGE_KEY, theme);
+        } catch {
+            /* localStorage indisponível */
+        }
+    }
+
+    // Aplica imediatamente para evitar flash de tela
+    const initialTheme = getPreferredTheme();
+    applyTheme(initialTheme);
+
+    document.addEventListener('DOMContentLoaded', () => {
+        applyTheme(getPreferredTheme());
+
+        document.querySelectorAll('.theme-toggle-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+                const next = current === 'dark' ? 'light' : 'dark';
+                applyTheme(next);
+            });
+        });
+    });
+
+    // Sincroniza o tema entre abas/páginas abertas simultaneamente
+    window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+            applyTheme(e.newValue);
+        }
+    });
+})();
+
+// 2. RESPONSIVIDADE E MENU LATERAL MÓVEL (DRAWER)
+(function initMobileNav() {
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const overlay = document.querySelector('.sidebar-overlay');
+        const sidebar = document.querySelector('.sidebar');
+
+        function toggleSidebar(open) {
+            const shouldOpen = typeof open === 'boolean' ? open : !document.body.classList.contains('sidebar-open');
+            document.body.classList.toggle('sidebar-open', shouldOpen);
+
+            if (menuBtn) {
+                menuBtn.setAttribute('aria-expanded', String(shouldOpen));
+                menuBtn.setAttribute('aria-label', shouldOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação');
+                const icon = menuBtn.querySelector('i');
+                if (icon) {
+                    icon.className = shouldOpen ? 'ph ph-x' : 'ph ph-list';
+                }
+            }
+        }
+
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => toggleSidebar());
+        }
+
+        if (overlay) {
+            overlay.addEventListener('click', () => toggleSidebar(false));
+        }
+
+        // Fecha ao pressionar ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.body.classList.contains('sidebar-open')) {
+                toggleSidebar(false);
+            }
+        });
+
+        // Fecha ao clicar em link no mobile
+        if (sidebar) {
+            sidebar.querySelectorAll('.nav-menu a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 768) {
+                        toggleSidebar(false);
+                    }
+                });
+            });
+        }
+    });
+})();
+
+// 3. GERENCIADOR DE NOTIFICAÇÕES (MARCAR COMO LIDA E BOLINHA QUE SOME)
+(function initNotificationsManager() {
+    const STORAGE_KEY = 'educa-notificacoes-lidas-v1';
+
+    function getReadIds() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY) || '["notif-5"]'; // notif-5 já começa lida por padrão
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : ['notif-5'];
+        } catch {
+            return ['notif-5'];
+        }
+    }
+
+    function saveReadIds(ids) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+        } catch {
+            /* localStorage indisponível */
+        }
+    }
+
+    function updateSidebarBadges(unreadCount) {
+        const dots = document.querySelectorAll('.sidebar-notif-dot');
+        dots.forEach((dot) => {
+            if (unreadCount > 0) {
+                dot.classList.remove('hidden');
+                dot.style.display = 'inline-block';
+            } else {
+                dot.classList.add('hidden');
+                dot.style.display = 'none';
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const notifItems = document.querySelectorAll('.notification-item');
+        const badgeEl = document.getElementById('notifUnreadBadge');
+        const markAllBtn = document.getElementById('markAllReadBtn');
+        const resetBtn = document.getElementById('resetNotifBtn');
+        const liveRegion = document.getElementById('accessibilityLiveRegion');
+
+        function announce(text) {
+            if (liveRegion) {
+                liveRegion.textContent = text;
+            }
+        }
+
+        function refreshUI() {
+            const readIds = getReadIds();
+            let unreadCount = 0;
+
+            notifItems.forEach((item) => {
+                const id = item.dataset.id;
+                const dot = item.querySelector('.notif-dot');
+                const btn = item.querySelector('.btn-mark-read');
+
+                if (readIds.includes(id)) {
+                    // Marcada como Lida: Remove classe unread e esconde a bolinha
+                    item.classList.remove('unread');
+                    if (dot) {
+                        dot.classList.add('hidden');
+                        dot.style.display = 'none'; // A BOLINHA SOME
+                    }
+                    if (btn) {
+                        btn.innerHTML = '<i class="ph ph-check-circle" style="color: #10b981;"></i> <span class="btn-text">Lida</span>';
+                        btn.setAttribute('aria-label', 'Notificação já lida');
+                        btn.disabled = true;
+                    }
+                } else {
+                    // Não lida: Mantém a bolinha visível
+                    unreadCount++;
+                    item.classList.add('unread');
+                    if (dot) {
+                        dot.classList.remove('hidden');
+                        dot.style.display = 'inline-block'; // A BOLINHA APARECE
+                    }
+                    if (btn) {
+                        btn.innerHTML = '<i class="ph ph-check"></i> <span class="btn-text">Marcar como lida</span>';
+                        btn.setAttribute('aria-label', 'Marcar esta notificação como lida');
+                        btn.disabled = false;
+                    }
+                }
+            });
+
+            if (badgeEl) {
+                if (unreadCount > 0) {
+                    badgeEl.textContent = `${unreadCount} não ${unreadCount === 1 ? 'lida' : 'lidas'}`;
+                    badgeEl.style.display = 'inline-block';
+                } else {
+                    badgeEl.textContent = '0 não lidas';
+                }
+            }
+
+            if (markAllBtn) {
+                markAllBtn.disabled = unreadCount === 0;
+                markAllBtn.style.opacity = unreadCount === 0 ? '0.6' : '1';
+                markAllBtn.style.cursor = unreadCount === 0 ? 'default' : 'pointer';
+            }
+
+            updateSidebarBadges(unreadCount);
+        }
+
+        // Listener individual em cada botão "Marcar como lida"
+        notifItems.forEach((item) => {
+            const btn = item.querySelector('.btn-mark-read');
+            const id = item.dataset.id;
+
+            if (btn && id) {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const readIds = getReadIds();
+                    if (!readIds.includes(id)) {
+                        readIds.push(id);
+                        saveReadIds(readIds);
+
+                        // Animação imediata: a bolinha diminui e some!
+                        const dot = item.querySelector('.notif-dot');
+                        if (dot) {
+                            dot.style.transform = 'scale(0)';
+                            dot.style.opacity = '0';
+                            setTimeout(() => {
+                                dot.style.display = 'none';
+                            }, 200);
+                        }
+
+                        refreshUI();
+                        announce('Notificação marcada como lida com sucesso.');
+                    }
+                });
+            }
+        });
+
+        // Clique no botão "Marcar todas como lidas"
+        if (markAllBtn) {
+            markAllBtn.addEventListener('click', () => {
+                const allIds = Array.from(notifItems).map((i) => i.dataset.id).filter(Boolean);
+                saveReadIds(allIds);
+
+                // Todas as bolinhas somem imediatamente
+                document.querySelectorAll('.notif-dot').forEach((dot) => {
+                    dot.style.transform = 'scale(0)';
+                    dot.style.opacity = '0';
+                    setTimeout(() => {
+                        dot.style.display = 'none';
+                    }, 200);
+                });
+
+                refreshUI();
+                announce('Todas as notificações foram marcadas como lidas.');
+            });
+        }
+
+        // Restaurar estado para testes
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                saveReadIds([]);
+                refreshUI();
+                announce('Notificações restauradas como não lidas.');
+            });
+        }
+
+        // Chamada inicial
+        refreshUI();
+    });
+})();
