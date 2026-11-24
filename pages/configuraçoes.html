@@ -5,52 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Configurações · RiseUP</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/academico.css">
+  <link rel="stylesheet" href="../css/configuraçoes.css">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="../mainjs/academico.js" defer></script>
 </head>
-<body>
+<body class="academic-page settings-page">
+
+  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
 
   <!-- SIDEBAR -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar__user">
-      <div class="avatar avatar--sm">LA</div>
+  <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+    <div class="user-profile sidebar__user">
+      <div class="avatar avatar--sm" aria-label="Iniciais do aluno: LA">LA</div>
       <div class="sidebar__user-info">
-        <strong data-user-name>Lucas Almeida</strong>
-        <span>2º Ano · Turma B</span>
+        <h3 data-user-name>Lucas Almeida</h3>
+        <p>2º Ano · Turma B</p>
       </div>
     </div>
 
-    <nav class="sidebar__nav">
-      <a href="#" class="nav-item">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+    <nav class="nav-menu sidebar__nav" aria-label="Navegação secundária">
+      <a href="inicio.html" class="nav-item">
+        <i class="ph ph-house" aria-hidden="true"></i>
         <span>Início</span>
       </a>
-      <a href="#" class="nav-item">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+      <a href="notificacoes.html" class="nav-item">
+        <i class="ph ph-bell" aria-hidden="true"></i>
         <span>Notificações</span>
       </a>
-      <a href="#" class="nav-item is-active">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      <a href="configuraçoes.html" class="nav-item is-active" aria-current="page">
+        <i class="ph ph-gear" aria-hidden="true"></i>
         <span>Configurações</span>
-        <svg class="icon icon--chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
       </a>
     </nav>
   </aside>
 
   <!-- CONTEÚDO -->
-  <div class="page">
-    <header class="topbar">
-      <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu">
-        <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+  <div class="page main-content">
+    <header class="topbar top-header">
+      <button class="menu-btn mobile-menu-btn" id="menuBtn" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="sidebar">
+        <i class="ph ph-list" aria-hidden="true"></i>
+        <span>Menu</span>
       </button>
-      <span>Configurações</span>
+      <h1>Configurações</h1>
     </header>
 
-    <main class="content">
-      <h1>Configurações</h1>
-      <p class="content__sub">Gerencie suas informações de perfil e preferências</p>
+    <main class="content" id="conteudo" tabindex="-1">
+      <div class="settings-heading">
+        <h1>Configurações</h1>
+        <p class="content__sub">Gerencie suas informações de perfil e preferências</p>
+      </div>
 
       <!-- PERFIL -->
-      <section class="card">
+      <section class="card settings-card-profile">
         <h2 class="card__title">
           <svg class="icon" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           Perfil do Aluno
@@ -84,7 +92,7 @@
       </section>
 
       <!-- SEGURANÇA -->
-      <section class="card">
+      <section class="card settings-card-security">
         <h2 class="card__title">
           <svg class="icon" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
           Segurança
@@ -108,7 +116,7 @@
       </section>
 
       <!-- INFORMAÇÕES ACADÊMICAS -->
-      <section class="card">
+      <section class="card settings-card-academic">
         <h2 class="card__title">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
           Informações Acadêmicas
@@ -139,6 +147,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="script.js"></script>
+  <script src="../mainjs/configuraçoes.js"></script>
 </body>
 </html>

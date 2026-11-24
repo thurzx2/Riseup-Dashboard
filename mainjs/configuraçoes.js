@@ -7,7 +7,32 @@ function mostrarMensagem(texto, tipo = "success") {
   setTimeout(() => toast.classList.remove("is-visible"), 3000);
 }
 
-$("#menuBtn").onclick = () => $("#sidebar").classList.toggle("is-open");
+const sidebar = $("#sidebar");
+const menuBtn = $("#menuBtn");
+const sidebarOverlay = $("#sidebarOverlay");
+
+function setMenuAberto(aberto) {
+  sidebar.classList.toggle("is-open", aberto);
+  document.body.classList.toggle("sidebar-open", aberto);
+  menuBtn.setAttribute("aria-expanded", String(aberto));
+  menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+  sidebarOverlay.setAttribute("aria-hidden", String(!aberto));
+}
+
+menuBtn.onclick = () => setMenuAberto(!sidebar.classList.contains("is-open"));
+sidebarOverlay.onclick = () => setMenuAberto(false);
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMenuAberto(false);
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 768) setMenuAberto(false);
+});
+
+sidebar.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMenuAberto(false));
+});
 
 $("#profileForm").onsubmit = (e) => {
   e.preventDefault();
@@ -36,6 +61,6 @@ $("#passwordForm").onsubmit = (e) => {
 
 $("#logoutBtn").onclick = () => {
   if (confirm("Deseja sair da sua conta?")) {
-    window.location.href = "login.html"; 
+    window.location.href = "../Projeto/index.html";
   }
 };
