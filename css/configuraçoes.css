@@ -37,8 +37,7 @@ button, input { font: inherit; }
   stroke-linejoin: round;
 }
 
-/* Sidebar */
-.sidebar {
+/* Sidebar */.sidebar {
   position: fixed;
   inset: 0 auto 0 0;
   width: 260px;
@@ -65,7 +64,6 @@ button, input { font: inherit; }
   overflow: hidden;
   background: #fff;
 }
-
 .settings-page .sidebar {
   position: relative;
   inset: auto;
@@ -78,7 +76,6 @@ button, input { font: inherit; }
   transform: none;
   background: var(--navy);
 }
-
 .settings-page .sidebar__user {
   margin-bottom: 30px;
   padding: 15px;
@@ -99,7 +96,6 @@ button, input { font: inherit; }
 .settings-page .nav-menu {
   gap: 8px;
 }
-
 .settings-page .nav-menu a,
 .settings-page .nav-item {
   height: auto;
@@ -222,48 +218,112 @@ button, input { font: inherit; }
   transform: none;
 }
 
-html[data-theme="dark"] body.settings-page,
-html[data-theme="dark"] .settings-page,
-html[data-theme="dark"] .settings-page .main-content,
-html[data-theme="dark"] .settings-page .topbar {
-  background: #fff;
-  color: var(--navy);
-  border-bottom-color: var(--border);
+[data-theme="dark"] body.settings-page,
+[data-theme="dark"] .settings-page,
+[data-theme="dark"] .settings-page .main-content {
+  background: #0c101d;
+  color: #f0f4fc;
 }
 
-html[data-theme="dark"] .settings-page .card,
-html[data-theme="dark"] .settings-page .card h2,
-html[data-theme="dark"] .settings-page .card h3,
-html[data-theme="dark"] .settings-page .content {
-  background: #fff;
-  color: var(--navy);
+[data-theme="dark"] .settings-page .topbar {
+  background: #111728;
+  color: #f0f4fc;
+  border-bottom-color: #242f4c;
 }
 
-html[data-theme="dark"] .settings-page .topbar h1,
-html[data-theme="dark"] .settings-page .settings-heading h1 {
-  color: var(--navy);
+[data-theme="dark"] .settings-page .card {
+  background: #151c30;
+  border-color: #242f4c;
+  color: #f0f4fc;
 }
 
-html[data-theme="dark"] .settings-page .sidebar,
-html[data-theme="dark"] .settings-page .sidebar__user {
-  background: var(--navy);
-  border-color: transparent;
-  color: #fff;
+[data-theme="dark"] .settings-page .card h2,
+[data-theme="dark"] .settings-page .card h3,
+[data-theme="dark"] .settings-page .topbar h1,
+[data-theme="dark"] .settings-page .settings-heading h1,
+[data-theme="dark"] .settings-page .profile__info strong,
+[data-theme="dark"] .settings-page .field label,
+[data-theme="dark"] .settings-page .info__row dd {
+  color: #f0f4fc;
 }
 
-html[data-theme="dark"] .settings-page .sidebar__user-info h3 {
-  color: #fff;
+[data-theme="dark"] .settings-page .content__sub,
+[data-theme="dark"] .settings-page .profile__info span,
+[data-theme="dark"] .settings-page .info__row dt {
+  color: #94a3b8;
 }
 
-html[data-theme="dark"] .settings-page .nav-menu a,
-html[data-theme="dark"] .settings-page .nav-item {
-  color: #9ca3af;
+[data-theme="dark"] .settings-page .profile__info small,
+[data-theme="dark"] .settings-page .logout__text {
+  color: #64748b;
 }
 
-html[data-theme="dark"] .settings-page .nav-menu a.is-active,
-html[data-theme="dark"] .settings-page .nav-menu a.active {
-  background: #2b3054;
-  color: #fff;
+[data-theme="dark"] .settings-page .sidebar {
+  background: #090d18;
+  border-right-color: #242f4c;
+}
+
+[data-theme="dark"] .settings-page .sidebar__user {
+  background: #131a2c;
+  border-color: #242f4c;
+  color: #f0f4fc;
+}
+
+[data-theme="dark"] .settings-page .sidebar__user-info h3 {
+  color: #f0f4fc;
+}
+
+[data-theme="dark"] .settings-page .nav-menu a,
+[data-theme="dark"] .settings-page .nav-item {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .settings-page .nav-menu a:hover,
+[data-theme="dark"] .settings-page .nav-menu a.is-active,
+[data-theme="dark"] .settings-page .nav-menu a.active,
+[data-theme="dark"] .settings-page .nav-item.is-active {
+  background: #1c2642;
+  color: #f0f4fc;
+}
+
+[data-theme="dark"] .settings-page .field input {
+  background: #0e1424;
+  border-color: #242f4c;
+  color: #f0f4fc;
+}
+
+[data-theme="dark"] .settings-page .field input:focus {
+  background: #151c30;
+  border-color: #818cf8;
+}
+
+[data-theme="dark"] .settings-page .info__row {
+  border-bottom-color: #1e2840;
+}
+
+[data-theme="dark"] .settings-page .card--logout {
+  border-color: #7f1d1d;
+  background: #151c30;
+}
+
+[data-theme="dark"] .settings-page .btn--dark {
+  background: #1a233a;
+  border-color: #2d3b5e;
+  color: #f0f4fc;
+}
+
+[data-theme="dark"] .settings-page .btn--dark:hover {
+  background: #252f4a;
+}
+
+[data-theme="dark"] .settings-page .btn--danger {
+  background: #3b1a1a;
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+[data-theme="dark"] .settings-page .btn--danger:hover {
+  background: #4c2222;
 }
 
 .card {

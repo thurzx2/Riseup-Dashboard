@@ -140,12 +140,12 @@
    ============================================================ */
 
 [data-theme="dark"] .fc-panel {
-    background: #1e2435;
-    border-color: #2d3348;
+    background: #151c30;
+    border-color: #242f4c;
 }
 
 [data-theme="dark"] .fc-panel h2 {
-    color: #f1f5f9;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .fc-label {
@@ -169,13 +169,13 @@
 }
 
 [data-theme="dark"] .fc-ghost {
-    background: #1e2435;
-    border-color: #2d3348;
+    background: #151c30;
+    border-color: #242f4c;
     color: #818cf8;
 }
 
 [data-theme="dark"] .fc-ghost:hover {
-    background: #252d42;
+    background: #1c2642;
 }
 
 [data-theme="dark"] .fc-contacts i {
@@ -184,7 +184,7 @@
 }
 
 [data-theme="dark"] .fc-contacts strong {
-    color: #f1f5f9;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .fc-contacts span,
@@ -193,15 +193,15 @@
 }
 
 [data-theme="dark"] .fc-faq details {
-    border-color: #2d3348;
+    border-color: #242f4c;
 }
 
 [data-theme="dark"] .fc-faq details[open] {
-    background: #1a1f2e;
+    background: #111728;
 }
 
 [data-theme="dark"] .fc-faq summary {
-    color: #e2e8f0;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .fc-faq p {
@@ -209,11 +209,11 @@
 }
 
 [data-theme="dark"] .fc-item {
-    border-color: #2d3348;
+    border-color: #242f4c;
 }
 
 [data-theme="dark"] .fc-item h3 {
-    color: #f1f5f9;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .fc-item p,

@@ -819,14 +819,15 @@
 }
 
 .grades-page .grades-metric-card {
-    border: 1px solid #dce4f0;
+    border: 1px solid var(--border-color);
     border-radius: 16px;
-    background: #fff;
+    background: var(--bg-card);
+    color: var(--text-primary);
     padding: 16px 20px;
     display: flex;
     align-items: center;
     gap: 14px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    box-shadow: var(--shadow-card);
 }
 
 .grades-page .grades-metric-card.grades-term-card {
@@ -872,7 +873,7 @@
 
 .grades-page .grades-metric-label {
     display: block;
-    color: #64748b;
+    color: var(--text-muted);
     font-size: 11px;
     text-transform: uppercase;
     font-weight: 700;
@@ -883,7 +884,7 @@
     display: block;
     font-size: 24px;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--text-primary);
     line-height: 1.2;
 }
 
@@ -895,10 +896,10 @@
 .grades-page .grades-term-buttons button {
     width: 36px;
     height: 36px;
-    border: 1px solid #dce4f0;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
-    background: #f8fafc;
-    color: #475569;
+    background: var(--btn-action-bg);
+    color: var(--text-secondary);
     font-weight: 600;
     font-size: 13px;
     display: flex;
@@ -923,11 +924,11 @@
 
 /* Painel da Tabela de Notas */
 .grades-page .grades-panel {
-    background: #fff;
-    border: 1px solid #dce4f0;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     border-radius: 18px;
     padding: 22px 28px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    box-shadow: var(--shadow-card);
 }
 
 .grades-page .grades-table-wrap {
@@ -983,7 +984,7 @@
 }
 
 .grades-page .grades-table tr:hover td {
-    background-color: #fcfdfe;
+    background-color: var(--bg-inset);
 }
 
 .grades-page .grades-subject-cell {
@@ -1002,7 +1003,7 @@
 
 .grades-page .grades-subject-name {
     font-weight: 600;
-    color: #0f172a;
+    color: var(--text-primary);
     font-size: 14px;
 }
 
@@ -1020,7 +1021,7 @@
 }
 
 .grades-page .grades-val-avg {
-    color: #64748b;
+    color: var(--text-muted);
     font-weight: 500;
     font-size: 14px;
 }
@@ -1029,7 +1030,7 @@
     width: 100%;
     max-width: 260px;
     height: 6px;
-    background: #e8edf5;
+    background: var(--border-color);
     border-radius: 9999px;
     overflow: hidden;
 }
@@ -1073,7 +1074,7 @@
 .grades-page .visual-performance-title {
     font-size: 16px;
     font-weight: 700;
-    color: #0f172a;
+    color: var(--text-primary);
     margin-bottom: 22px;
 }
 
@@ -1098,7 +1099,7 @@
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: #fff;
+    background: var(--bg-card);
     border-width: 4.5px;
     border-style: solid;
     display: flex;
@@ -1106,8 +1107,8 @@
     justify-content: center;
     font-size: 14px;
     font-weight: 700;
-    color: #0f172a;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-card);
     transition: transform 0.2s ease, border-color 0.3s ease;
 }
 
@@ -1117,7 +1118,7 @@
 
 .grades-page .visual-subject-label {
     font-size: 12px;
-    color: #64748b;
+    color: var(--text-muted);
     font-weight: 500;
     text-align: center;
     white-space: nowrap;
@@ -1343,20 +1344,22 @@ body.home-page {
     transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+.academic-page .sidebar,
 .home-page .sidebar,
 .notifications-page .sidebar {
     background: var(--sidebar-bg);
 }
 
+.academic-page .user-profile,
 .home-page .user-profile,
 .notifications-page .user-profile {
     background: var(--sidebar-profile);
 }
 
-.home-page .top-header,
-.notifications-page .top-header {
+.academic-page .top-header {
     background-color: var(--bg-header);
     border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1937,4 +1940,61 @@ body.home-page {
     .notif-actions-group {
         justify-content: space-between;
     }
+}
+
+/* Tema global aplicado aos componentes das demais páginas acadêmicas */
+[data-theme="dark"] body.academic-page {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .academic-page .main-content,
+[data-theme="dark"] .academic-page .content-wrapper {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .academic-page .top-header {
+    background-color: var(--bg-header);
+    border-bottom-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .academic-page .top-header h1,
+[data-theme="dark"] .academic-page h1,
+[data-theme="dark"] .academic-page h2,
+[data-theme="dark"] .academic-page h3,
+[data-theme="dark"] .academic-page strong {
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .academic-page .subtitle,
+[data-theme="dark"] .academic-page p,
+[data-theme="dark"] .academic-page small,
+[data-theme="dark"] .academic-page .demo-note {
+    color: var(--text-muted);
+}
+
+[data-theme="dark"] .academic-page .stat,
+[data-theme="dark"] .academic-page .panel,
+[data-theme="dark"] .academic-page .submission,
+[data-theme="dark"] .academic-page .task,
+[data-theme="dark"] .academic-page .panel-card,
+[data-theme="dark"] .academic-page .attendance-summary,
+[data-theme="dark"] .academic-page .attendance-table,
+[data-theme="dark"] .academic-page .grades-panel,
+[data-theme="dark"] .academic-page .grades-table-wrap,
+[data-theme="dark"] .academic-page .schedule {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+[data-theme="dark"] .academic-page input,
+[data-theme="dark"] .academic-page textarea,
+[data-theme="dark"] .academic-page select,
+[data-theme="dark"] .academic-page .custom-input {
+    background: var(--bg-inset);
+    border-color: var(--border-color);
+    color: var(--text-primary);
 }

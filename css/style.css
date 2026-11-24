@@ -98,7 +98,7 @@ a {
 }
 
 .welcome-banner {
-    background: linear-gradient(135deg, #1e253c, #2a3454);
+    background: linear-gradient(135deg, #141c33, #1f2c52);
     padding: 20px 25px;
     border-radius: 14px;
     color: #fff;
@@ -311,29 +311,29 @@ a {
    ============================================================ */
 
 [data-theme="dark"] body {
-    background: #0f1117;
-    color: #e2e8f0;
+    background: #0c101d;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .top-header {
-    background: #1a1f2e;
-    border-bottom-color: #2d3348;
-    color: #e2e8f0;
+    background: #111728;
+    border-bottom-color: #242f4c;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .top-header h1,
 [data-theme="dark"] .top-header h2 {
-    color: #e2e8f0;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .card {
-    background: #1e2435;
-    border-color: #2d3348;
-    color: #e2e8f0;
+    background: #151c30;
+    border-color: #242f4c;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .card h3 {
-    color: #f1f5f9;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .card p {
@@ -345,29 +345,29 @@ a {
 }
 
 [data-theme="dark"] .welcome-banner {
-    background: linear-gradient(135deg, #1e253c, #2a3454);
+    background: linear-gradient(135deg, #141c33, #1f2c52);
 }
 
 [data-theme="dark"] .notifications-header h2 {
-    color: #f1f5f9;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .notifications-list {
-    background: #1e2435;
-    border-color: #2d3348;
+    background: #151c30;
+    border-color: #242f4c;
 }
 
 [data-theme="dark"] .notification-item {
-    border-bottom-color: #2d3348;
-    color: #e2e8f0;
+    border-bottom-color: #242f4c;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .notification-item:hover {
-    background: #252d42;
+    background: #1c2642;
 }
 
 [data-theme="dark"] .notif-body h4 {
-    color: #f1f5f9;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .notif-body span {
@@ -375,13 +375,13 @@ a {
 }
 
 [data-theme="dark"] .btn-mark-all {
-    background: #1e2435;
-    border-color: #2d3348;
+    background: #151c30;
+    border-color: #242f4c;
     color: #818cf8;
 }
 
 [data-theme="dark"] .btn-mark-all:hover {
-    background: #252d42;
+    background: #1c2642;
 }
 
 [data-theme="dark"] .icon-blue {
@@ -400,14 +400,14 @@ a {
 }
 
 [data-theme="dark"] .icon-gray {
-    background: #1e2435;
+    background: #151c30;
     color: #94a3b8;
 }
 
 [data-theme="dark"] .custom-input {
     background-color: #1e2435;
-    border-color: #2d3348;
-    color: #e2e8f0;
+    border-color: #242f4c;
+    color: #f0f4fc;
 }
 
 [data-theme="dark"] .custom-input:focus {
