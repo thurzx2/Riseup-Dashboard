@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notas | Educa+</title>
+    <link rel="icon" type="image/x-icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/academico.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="../mainjs/academico.js" defer></script>
+</head>
+<body class="academic-page grades-page">
+    <a class="skip-link" href="#grades-content">Pular para o conteúdo</a>
+
+    <!-- Barra lateral de navegação (Sidebar padrão do sistema) -->
+    <aside class="sidebar">
+        <div class="user-profile">
+            <div class="avatar">LA</div>
+            <div>
+                <h3>Lucas Almeida</h3>
+                <p>2º Ano - Turma B</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="inicio.html"><i class="ph ph-house"></i> Início</a>
+            <a href="notificacoes.html"><i class="ph ph-bell"></i> Notificações</a>
+            <a href="#"><i class="ph ph-gear"></i> Configurações</a>
+        </nav>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+        <header class="top-header">
+            <span>Notas</span>
+        </header>
+
+        <div class="content-wrapper" id="grades-content" tabindex="-1">
+            <!-- ========================================================================== -->
+            <!-- COMENTÁRIO: INÍCIO DA PARTE DE NOTAS -->
+            <!-- ========================================================================== -->
+
+            <!-- Cabeçalho da página de Notas -->
+            <div class="grades-header">
+                <h1>Notas</h1>
+                <p class="subtitle"><span id="grades-term-label">2º Bimestre</span> · Ensino Médio</p>
+            </div>
+
+            <!-- Cards Superiores de Resumo das Métricas -->
+            <section class="grades-summary" aria-label="Resumo geral de notas">
+                <!-- Card 1: Média Geral -->
+                <div class="grades-metric-card">
+                    <div class="grades-metric-icon icon-purple" aria-hidden="true">
+                        <i class="ph ph-medal"></i>
+                    </div>
+                    <div class="grades-metric-info">
+                        <span class="grades-metric-label">MÉDIA GERAL</span>
+                        <strong class="grades-metric-value" id="grades-overall-average">7.7</strong>
+                    </div>
+                </div>
+
+                <!-- Card 2: Acima da Média -->
+                <div class="grades-metric-card">
+                    <div class="grades-metric-icon icon-green" aria-hidden="true">
+                        <i class="ph ph-check-circle"></i>
+                    </div>
+                    <div class="grades-metric-info">
+                        <span class="grades-metric-label">ACIMA DA MÉDIA</span>
+                        <strong class="grades-metric-value" id="grades-above-average">6/8</strong>
+                    </div>
+                </div>
+
+                <!-- Card 3: Atenção -->
+                <div class="grades-metric-card">
+                    <div class="grades-metric-icon icon-amber" aria-hidden="true">
+                        <i class="ph ph-clock"></i>
+                    </div>
+                    <div class="grades-metric-info">
+                        <span class="grades-metric-label">ATENÇÃO</span>
+                        <strong class="grades-metric-value" id="grades-attention-count">2 matérias</strong>
+                    </div>
+                </div>
+
+                <!-- Card 4: Seleção do Bimestre -->
+                <div class="grades-metric-card grades-term-card">
+                    <span class="grades-metric-label" id="grades-term-title">BIMESTRE</span>
+                    <div class="grades-term-buttons" role="group" aria-labelledby="grades-term-title">
+                        <button type="button" data-grade-term="1" aria-pressed="false" aria-label="1º bimestre">1</button>
+                        <button type="button" data-grade-term="2" aria-pressed="true" aria-label="2º bimestre">2</button>
+                        <button type="button" data-grade-term="3" aria-pressed="false" aria-label="3º bimestre">3</button>
+                        <button type="button" data-grade-term="4" aria-pressed="false" aria-label="4º bimestre">4</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabela Principal: Disciplina, Nota, Média da Turma, Progresso e Status -->
+            <section class="grades-panel" aria-label="Tabela de notas e rendimento por disciplina">
+                <div class="grades-table-wrap" tabindex="0" role="region" aria-label="Tabela de boletim">
+                    <table class="grades-table">
+                        <thead>
+                            <tr>
+                                <th scope="col" class="th-subject">DISCIPLINA</th>
+                                <th scope="col" class="th-grade">NOTA</th>
+                                <th scope="col" class="th-average">MÉDIA TURMA</th>
+                                <th scope="col" class="th-progress">PROGRESSO</th>
+                                <th scope="col" class="th-status">STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grades-table-body">
+                            <!-- Matemática -->
+                            <tr>
+                                <td>
+                                    <div class="grades-subject-cell">
+                                        <span class="grades-subject-dot" style="background-color: #5046e5;"></span>
+                                        <span class="grades-subject-name">Matemática</span>
+                                    </div>
+                                </td>
+                                <td><span class="grades-val grades-val-good">8.5</span></td>
+                                <td><span class="grades-val-avg">7.2</span></td>
+                                <td>
+                                    <div class="grades-progress-bar">
+                                        <div class="grades-progress-fill" style="width: 85%; background-color: #5046e5;"></div>
+                                    </div>
+                                </td>
+                                <td class="grades-status-cell">
+                                    <span class="grades-badge grades-badge-approved">Aprovado</span>
+                                </td>
+                            </tr>
+
+                            <!-- Português -->
+                            <tr>
+                                <td>
+                                    <div class="grades-subject-cell">
+                                        <span class="grades-subject-dot" style="background-color: #00a6c7;"></span>
+                                        <span class="grades-subject-name">Português</span>
+                                    </div>
+                                </td>
+                                <td><span class="grades-val grades-val-good">9.0</span></td>
+                                <td><span class="grades-val-avg">7.8</span></td>
+                                <td>
+                                    <div class="grades-progress-bar">
+                                        <div class="grades-progress-fill" style="width: 90%; background-color: #00a6c7;"></div>
+                                    </div>
+                                </td>
+                                <td class="grades-status-cell">
+                                    <span class="grades-badge grades-badge-approved">Aprovado</span>
+                                </td>
+                            </tr>
+
+                            <!-- História -->
+                            <tr>
+                                <td>
+                                    <div class="grades-subject-cell">
+                                        <span class="grades-subject-dot" style="background-color: #f59e0b;"></span>
+                                        <span class="grades-subject-name">História</span>
+                                    </div>
+                                </td>
+                                <td><span class="grades-val grades-val-warn">6.8</span></td>
+                                <td><span class="grades-val-avg">7.0</span></td>
+                                <td>
+                                    <div class="grades-progress-bar">
+                                        <div class="grades-progress-fill" style="width: 68%; background-color: #f59e0b;"></div>
+                                    </div>
+                                </td>
+                                <td class="grades-status-cell">
+                                    <span class="grades-badge grades-badge-attention">Atenção</span>
+                                </td>
+                            </tr>
+
+                            <!-- Física -->
+                            <tr>
+                                <td>
+                                    <div class="grades-subject-cell">
+                                        <span class="grades-subject-dot" style="background-color: #10b981;"></span>
+                                        <span class="grades-subject-name">Física</span>
+                                    </div>
+                                </td>
+                                <td><span class="grades-val grades-val-good">7.4</span></td>
+                                <td><span class="grades-val-avg">6.9</span></td>
+                                <td>
+                                    <div class="grades-progress-bar">
+                                        <div class="grades-progress-fill" style="width: 74%; background-color: #10b981;"></div>
+                                    </div>
+                                </td>
+                                <td class="grades-status-cell">
+                                    <span class="grades-badge grades-badge-approved">Aprovado</span>
+                                </td>
+                            </tr>
+
+                            <!-- Química -->
+                            <tr>
+                                <td>
+                                    <div class="grades-subject-cell">
+                                        <span class="grades-subject-dot" style="background-color: #ef4444;"></span>
+                                        <span class="grades-subject-name">Química</span>
+                                    </div>
+                                </td>
+                                <td><span class="grades-val grades-val-warn">5.9</span></td>
+                                <td><span class="grades-val-avg">6.5</span></td>
+                                <td>
+                                    <div class="grades-progress-bar">
+                                        <div class="grades-progress-fill" style="width: 59%; background-color: #ef4444;"></div>
+                                    </div>
+                                </td>
+                                <td class="grades-status-cell">
+                                    <span class="grades-badge grades-badge-attention">Atenção</span>
+                                </td>
+                            </tr>
+
+                            <!-- Inglês -->
+                            <tr>
+                                <td>
+                                    <div class="grades-subject-cell">
+                                        <span class="grades-subject-dot" style="background-color: #8b5cf6;"></span>
+                                        <span class="grades-subject-name">Inglês</span>
+                                    </div>
+                                </td>
+                                <td><span class="grades-val grades-val-good">8.8</span></td>
+                                <td><span class="grades-val-avg">7.5</span></td>
+                                <td>
+                                    <div class="grades-progress-bar">
+                                        <div class="grades-progress-fill" style="width: 88%; background-color: #8b5cf6;"></div>
+                                    </div>
+                                </td>
+                                <td class="grades-status-cell">
+                                    <span class="grades-badge grades-badge-approved">Aprovado</span>
+                                </td>
+                            </tr>
+
+                            <!-- Biologia -->
+                            <tr>
+                                <td>
+                                    <div class="grades-subject-cell">
+                                        <span class="grades-subject-dot" style="background-color: #f97316;"></span>
+                                        <span class="grades-subject-name">Biologia</span>
+                                    </div>
+                                </td>
+                                <td><span class="grades-val grades-val-good">7.1</span></td>
+                                <td><span class="grades-val-avg">7.0</span></td>
+                                <td>
+                                    <div class="grades-progress-bar">
+                                        <div class="grades-progress-fill" style="width: 71%; background-color: #f97316;"></div>
+                                    </div>
+                                </td>
+                                <td class="grades-status-cell">
+                                    <span class="grades-badge grades-badge-approved">Aprovado</span>
+                                </td>
+                            </tr>
+
+                            <!-- Geografia -->
+                            <tr>
+                                <td>
+                                    <div class="grades-subject-cell">
+                                        <span class="grades-subject-dot" style="background-color: #0ea5e9;"></span>
+                                        <span class="grades-subject-name">Geografia</span>
+                                    </div>
+                                </td>
+                                <td><span class="grades-val grades-val-good">8.2</span></td>
+                                <td><span class="grades-val-avg">7.3</span></td>
+                                <td>
+                                    <div class="grades-progress-bar">
+                                        <div class="grades-progress-fill" style="width: 82%; background-color: #0ea5e9;"></div>
+                                    </div>
+                                </td>
+                                <td class="grades-status-cell">
+                                    <span class="grades-badge grades-badge-approved">Aprovado</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Seção Desempenho Visual (Círculos com Notas) -->
+            <section class="grades-panel visual-performance-panel" aria-label="Desempenho visual de notas">
+                <h2 class="visual-performance-title">Desempenho Visual</h2>
+                <div class="visual-performance-grid" id="visual-performance-grid">
+                    <!-- Matemática -->
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: #5046e5;">
+                            <span>8.5</span>
+                        </div>
+                        <span class="visual-subject-label">Matemática</span>
+                    </div>
+
+                    <!-- Português -->
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: #00a6c7;">
+                            <span>9.0</span>
+                        </div>
+                        <span class="visual-subject-label">Português</span>
+                    </div>
+
+                    <!-- História -->
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: #f59e0b;">
+                            <span>6.8</span>
+                        </div>
+                        <span class="visual-subject-label">História</span>
+                    </div>
+
+                    <!-- Física -->
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: #10b981;">
+                            <span>7.4</span>
+                        </div>
+                        <span class="visual-subject-label">Física</span>
+                    </div>
+
+                    <!-- Química -->
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: #ef4444;">
+                            <span>5.9</span>
+                        </div>
+                        <span class="visual-subject-label">Química</span>
+                    </div>
+
+                    <!-- Inglês -->
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: #8b5cf6;">
+                            <span>8.8</span>
+                        </div>
+                        <span class="visual-subject-label">Inglês</span>
+                    </div>
+
+                    <!-- Biologia -->
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: #f97316;">
+                            <span>7.1</span>
+                        </div>
+                        <span class="visual-subject-label">Biologia</span>
+                    </div>
+
+                    <!-- Geografia -->
+                    <div class="visual-circle-item">
+                        <div class="visual-circle" style="border-color: #0ea5e9;">
+                            <span>8.2</span>
+                        </div>
+                        <span class="visual-subject-label">Geografia</span>
+                    </div>
+                </div>
+            </section>
+            <!-- ========================================================================== -->
+            <!-- FIM DA PARTE DE NOTAS -->
+            <!-- ========================================================================== -->
+        </div>
+    </main>
+</body>
+</html>

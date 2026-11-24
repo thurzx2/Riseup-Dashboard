@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educa+ Central Escolar - Portal do Aluno</title>
+  <link rel="icon" type="image/x-icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body class="bg-[#F0F4F8] font-['Inter',sans-serif] min-h-screen flex text-[#0F172A]">
+  <div class="w-full min-h-screen flex">
+    <div class="hidden lg:flex lg:w-5/12 bg-[#0E1326] relative overflow-hidden flex-col justify-center px-16 text-white z-0">
+      <div class="absolute -top-10 left-10 w-80 h-80 bg-[#161D3A]/60 rounded-full pointer-events-none"></div>
+      <div class="absolute top-1/3 -left-20 w-72 h-72 bg-[#141A33]/50 rounded-full pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-10 w-96 h-96 bg-[#161E38]/80 rounded-full pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <h2 class="text-indigo-400 font-bold tracking-widest uppercase text-xl mb-4">PORTAL DO ALUNO</h2>
+        <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight text-white mb-2">Educa+</h1>
+        <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight text-white">Central Escolar</h1>
+      </div>
+    </div>
+
+    <div class="w-full lg:w-7/12 flex items-center justify-center p-6 bg-[#F0F4F8]">
+      <div id="loginCard" class="w-full max-w-[440px] bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100">
+        <div class="flex justify-center mb-6">
+          <img src="../assets/Logo Educacional Educa+ em Azul Marinho.png" alt="Logo Educa+ Central Escolar" class="w-32 h-auto object-contain">
+        </div>
+
+        <div class="text-center mb-8">
+          <h2 class="text-2xl font-bold text-[#0F172A] tracking-tight">Bem-vindo</h2>
+          <p class="text-xs text-slate-400 font-medium mt-1">Acesse o Portal do Aluno</p>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">MATRÍCULA</label>
+            <input type="text" class="custom-input">
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">SENHA</label>
+            <input type="password" class="custom-input">
+            <div class="text-right mt-2">
+              <button type="button" onclick="showScreen('reset')" class="text-xs font-semibold text-[#4338CA] hover:underline">
+                Esqueci minha senha
+              </button>
+            </div>
+          </div>
+
+          <a href="../pages/inicio.html" class="block w-full text-center bg-[#0E1326] hover:bg-[#1A2242] text-white font-semibold py-3.5 rounded-xl transition-all duration-200 mt-2 shadow-md">
+            Fazer Login
+          </a>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-100 text-center">
+          <span class="text-xs text-slate-400 font-medium">Ainda não está matriculado? </span>
+          <a href="../pages/matricula.html" class="text-xs font-bold text-[#4338CA] hover:underline ml-1">Fazer Matrícula</a>
+        </div>
+      </div>
+
+      <div id="resetCard" class="w-full max-w-[440px] bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100 hidden">
+        <button type="button" onclick="showScreen('login')" class="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-800 mb-8 transition-colors">
+          <i class="fa-solid fa-chevron-left text-[10px] mr-1.5"></i> Voltar ao login
+        </button>
+
+        <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center mb-6 text-[#4338CA]">
+          <i class="fa-regular fa-envelope text-xl"></i>
+        </div>
+
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-[#0F172A] tracking-tight">Recuperar senha</h2>
+          <p class="text-xs text-slate-400 leading-relaxed mt-2">
+            Digite seu e-mail institucional e enviaremos as instruções para redefinir sua senha.
+          </p>
+        </div>
+
+        <div class="space-y-5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">MATRÍCULA</label>
+            <input type="text" class="custom-input">
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">E-MAIL</label>
+            <input type="email" class="custom-input">
+          </div>
+
+          <button type="button" class="w-full bg-[#0E1326] hover:bg-[#1A2242] text-white font-semibold py-3.5 rounded-xl transition-all duration-200 mt-2 shadow-md">
+            Enviar instruções
+          </button>
+        </div>
+      </div>
+
+      <div id="matriculaCard" class="w-full max-w-[520px] bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100 hidden">
+        <button type="button" onclick="showScreen('login')" class="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-slate-800 mb-6 transition-colors">
+          <i class="fa-solid fa-chevron-left text-[10px] mr-1.5"></i> Voltar ao login
+        </button>
+
+        <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center mb-5 text-[#4338CA]">
+          <i class="fa-solid fa-user-graduate text-xl"></i>
+        </div>
+
+        <div class="mb-6">
+          <h2 class="text-2xl font-bold text-[#0F172A] tracking-tight">Fazer matrícula</h2>
+          <p class="text-xs text-slate-400 leading-relaxed mt-2">
+            Preencha os dados abaixo. Ao final, você receberá seu número de matrícula para acessar o Portal do Aluno.
+          </p>
+        </div>
+
+        <form id="matriculaForm" class="space-y-4" novalidate>
+          <div>
+            <label for="mat-nome" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">NOME COMPLETO</label>
+            <input id="mat-nome" name="nome" type="text" autocomplete="name" class="custom-input">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mat-nascimento" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">DATA DE NASCIMENTO</label>
+              <input id="mat-nascimento" name="nascimento" type="date" class="custom-input">
+            </div>
+            <div>
+              <label for="mat-telefone" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">TELEFONE</label>
+              <input id="mat-telefone" name="telefone" type="tel" placeholder="(79) 99999-9999" autocomplete="tel" class="custom-input">
+            </div>
+          </div>
+
+          <div>
+            <label for="mat-email" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">E-MAIL</label>
+            <input id="mat-email" name="email" type="email" autocomplete="email" class="custom-input">
+          </div>
+
+          <div>
+            <label for="mat-responsavel" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">NOME DO RESPONSÁVEL</label>
+            <input id="mat-responsavel" name="responsavel" type="text" class="custom-input">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="mat-serie" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">SÉRIE / ANO</label>
+              <select id="mat-serie" name="serie" class="custom-input">
+                <option value="">Selecione</option>
+                <option>6º Ano - Fundamental</option>
+                <option>7º Ano - Fundamental</option>
+                <option>8º Ano - Fundamental</option>
+                <option>9º Ano - Fundamental</option>
+                <option>1º Ano - Ensino Médio</option>
+                <option>2º Ano - Ensino Médio</option>
+                <option>3º Ano - Ensino Médio</option>
+              </select>
+            </div>
+            <div>
+              <label for="mat-turno" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">TURNO</label>
+              <select id="mat-turno" name="turno" class="custom-input">
+                <option value="">Selecione</option>
+                <option>Manhã</option>
+                <option>Tarde</option>
+              </select>
+            </div>
+          </div>
+
+          <p id="matriculaErro" role="alert" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2"></p>
+
+          <button type="submit" class="w-full bg-[#0E1326] hover:bg-[#1A2242] text-white font-semibold py-3.5 rounded-xl transition-all duration-200 mt-2 shadow-md">
+            Concluir matrícula
+          </button>
+          <p class="text-[11px] text-slate-400 text-center">Protótipo: os dados ficam salvos apenas neste navegador.</p>
+        </form>
+      </div>
+
+      <div id="sucessoCard" class="w-full max-w-[440px] bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100 hidden text-center">
+        <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-5 mx-auto text-green-600">
+          <i class="fa-solid fa-circle-check text-2xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-[#0F172A] tracking-tight">Matrícula realizada!</h2>
+        <p class="text-xs text-slate-400 leading-relaxed mt-2">
+          Bem-vindo(a), <strong id="sucessoNome" class="text-slate-600"></strong>. Guarde seu número de matrícula:
+        </p>
+        <div id="sucessoNumero" class="my-6 text-3xl font-extrabold tracking-widest text-[#4338CA] bg-indigo-50 rounded-2xl py-4"></div>
+        <p class="text-xs text-slate-400 mb-6"><span id="sucessoSerie"></span> · <span id="sucessoTurno"></span></p>
+        <button type="button" onclick="showScreen('login')" class="w-full bg-[#0E1326] hover:bg-[#1A2242] text-white font-semibold py-3.5 rounded-xl transition-all duration-200 shadow-md">
+          Ir para o login
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../mainjs/script.js"></script>
+</body>
+</html>

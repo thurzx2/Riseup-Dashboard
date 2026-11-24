@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matrícula - Educa+ Central Escolar</title>
+  <link rel="icon" type="image/x-icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+<body class="bg-[#F0F4F8] font-['Inter',sans-serif] min-h-screen flex text-[#0F172A]">
+  <div class="w-full min-h-screen flex">
+    <div class="hidden lg:flex lg:w-5/12 bg-[#0E1326] relative overflow-hidden flex-col justify-center px-16 text-white z-0">
+      <div class="absolute -top-10 left-10 w-80 h-80 bg-[#161D3A]/60 rounded-full pointer-events-none"></div>
+      <div class="absolute top-1/3 -left-20 w-72 h-72 bg-[#141A33]/50 rounded-full pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-10 w-96 h-96 bg-[#161E38]/80 rounded-full pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <h2 class="text-indigo-400 font-bold tracking-widest uppercase text-xl mb-4">MATRÍCULA ESCOLAR</h2>
+        <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight text-white mb-2">Educa+</h1>
+        <h1 class="text-4xl lg:text-5xl font-extrabold leading-tight text-white">Central Escolar</h1>
+      </div>
+    </div>
+
+    <div class="w-full lg:w-7/12 flex items-center justify-center p-6 bg-[#F0F4F8]">
+      <div id="matriculaCard" class="w-full max-w-[640px] bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100">
+        <div class="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center mb-5 text-[#4338CA]">
+          <i class="fa-solid fa-user-graduate text-xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-[#0F172A] tracking-tight">Matrícula escolar</h2>
+
+        <div class="mt-5 mb-7">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span id="etapaTitulo" class="font-bold text-[#4338CA]"></span>
+            <span id="etapaContagem" class="text-slate-400"></span>
+          </div>
+          <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
+            <div id="etapaBarra" class="h-full bg-[#4338CA] rounded-full transition-all duration-300" style="width:20%"></div>
+          </div>
+        </div>
+
+        <form id="matriculaForm" novalidate>
+          <section data-step="1" class="space-y-4"><div ><label for="mat-nome" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">NOME COMPLETO DO ALUNO</label><input id="mat-nome" type="text" autocomplete="name" class="custom-input"></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div ><label for="mat-nascimento" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">DATA DE NASCIMENTO</label><input id="mat-nascimento" type="date" class="custom-input"></div><div ><label for="mat-sexo" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">SEXO</label><select id="mat-sexo" class="custom-input"><option value="">Selecione</option><option>Feminino</option><option>Masculino</option><option>Prefiro não informar</option></select></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div ><label for="mat-cpf" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">CPF DO ALUNO</label><input id="mat-cpf" type="text" placeholder="000.000.000-00" data-mask="cpf" class="custom-input"></div><div ><label for="mat-naturalidade" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">NATURALIDADE (CIDADE/UF)</label><input id="mat-naturalidade" type="text" placeholder="Ex.: Aracaju/SE" class="custom-input"></div></div></section><section data-step="2" class="space-y-4 hidden"><div ><label for="mat-responsavel" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">NOME DO RESPONSÁVEL</label><input id="mat-responsavel" type="text" class="custom-input"></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div ><label for="mat-parentesco" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">PARENTESCO</label><select id="mat-parentesco" class="custom-input"><option value="">Selecione</option><option>Mãe</option><option>Pai</option><option>Avó/Avô</option><option>Tio/Tia</option><option>Responsável legal</option><option>Outro</option></select></div><div ><label for="mat-cpfResp" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">CPF DO RESPONSÁVEL</label><input id="mat-cpfResp" type="text" placeholder="000.000.000-00" data-mask="cpf" class="custom-input"></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div ><label for="mat-telefone" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">TELEFONE / WHATSAPP</label><input id="mat-telefone" type="tel" placeholder="(79) 99999-9999" data-mask="tel" autocomplete="tel" class="custom-input"></div><div ><label for="mat-email" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">E-MAIL</label><input id="mat-email" type="email" autocomplete="email" class="custom-input"></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div ><label for="mat-cep" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">CEP</label><input id="mat-cep" type="text" placeholder="00000-000" data-mask="cep" autocomplete="postal-code" class="custom-input"></div><div ><label for="mat-numero" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">NÚMERO</label><input id="mat-numero" type="text" class="custom-input"></div></div><div ><label for="mat-endereco" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">ENDEREÇO (RUA/AVENIDA)</label><input id="mat-endereco" type="text" autocomplete="street-address" class="custom-input"></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div ><label for="mat-bairro" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">BAIRRO</label><input id="mat-bairro" type="text" class="custom-input"></div><div ><label for="mat-cidade" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">CIDADE</label><input id="mat-cidade" type="text" class="custom-input"></div></div><div class="sm:w-1/2"><label for="mat-uf" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">ESTADO (UF)</label><select id="mat-uf" class="custom-input"><option value="">Selecione</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div></section><section data-step="3" class="space-y-4 hidden"><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div ><label for="mat-serie" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">SÉRIE / ANO PRETENDIDO</label><select id="mat-serie" class="custom-input"><option value="">Selecione</option><option>6º Ano - Fundamental</option><option>7º Ano - Fundamental</option><option>8º Ano - Fundamental</option><option>9º Ano - Fundamental</option><option>1º Ano - Ensino Médio</option><option>2º Ano - Ensino Médio</option><option>3º Ano - Ensino Médio</option></select></div><div ><label for="mat-turno" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">TURNO</label><select id="mat-turno" class="custom-input"><option value="">Selecione</option><option>Manhã</option><option>Tarde</option></select></div></div><div ><label for="mat-situacao" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">SITUAÇÃO DO ALUNO</label><select id="mat-situacao" class="custom-input"><option value="">Selecione</option><option>Novo na rede</option><option>Transferência de outra escola</option></select></div><div id="mat-origemWrap" class="hidden"><div ><label for="mat-escolaOrigem" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">ESCOLA DE ORIGEM</label><input id="mat-escolaOrigem" type="text" class="custom-input"></div></div><div><label for="mat-necessidades" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">NECESSIDADES ESPECIAIS OU OBSERVAÇÕES (OPCIONAL)</label><textarea id="mat-necessidades" rows="3" maxlength="300" class="custom-input" placeholder="Alergias, acompanhamento, laudos..."></textarea></div></section><section data-step="4" class="space-y-3 hidden"><p class="text-xs text-slate-400 leading-relaxed">Anexe os documentos abaixo em PDF, JPG ou PNG (até 5 MB cada). Os marcados com <span class="text-red-500 font-bold">*</span> são obrigatórios.</p><div id="listaDocumentos" class="space-y-3"></div></section><section data-step="5" class="space-y-4 hidden"><p class="text-xs text-slate-400 leading-relaxed">Confira os dados antes de finalizar. Se algo estiver errado, use <strong>Editar</strong>.</p><div id="revisaoConteudo" class="space-y-3"></div><label class="flex items-start gap-3 text-xs text-slate-500 leading-relaxed cursor-pointer"><input id="mat-aceite" type="checkbox" class="mt-0.5 h-4 w-4 accent-[#4338CA]"><span>Declaro que as informações e os documentos enviados são verdadeiros e autorizo a escola a utilizá-los para fins de matrícula.</span></label></section>
+          <p id="matriculaErro" role="alert" class="hidden mt-5 text-xs font-semibold text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2"></p>
+
+          <div class="flex items-center justify-between gap-3 mt-7">
+            <button type="button" id="matVoltar" class="px-5 py-3 text-sm font-semibold text-slate-600 hover:text-slate-900 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors">Voltar</button>
+            <button type="submit" id="matAvancar" class="flex-1 sm:flex-none sm:min-w-[200px] bg-[#0E1326] hover:bg-[#1A2242] text-white font-semibold py-3 rounded-xl transition-all duration-200 shadow-md">Continuar</button>
+          </div>
+          <p class="text-[11px] text-slate-400 text-center mt-4">Protótipo: os dados ficam salvos apenas neste navegador e os arquivos não são enviados a nenhum servidor.</p>
+        </form>
+      </div>
+
+      <div id="sucessoCard" class="w-full max-w-[440px] bg-white rounded-3xl p-8 sm:p-10 shadow-xl shadow-slate-200/60 border border-slate-100 hidden text-center">
+        <div class="w-14 h-14 bg-green-50 rounded-2xl flex items-center justify-center mb-5 mx-auto text-green-600">
+          <i class="fa-solid fa-circle-check text-2xl"></i>
+        </div>
+        <h2 class="text-2xl font-bold text-[#0F172A] tracking-tight">Matrícula realizada!</h2>
+        <p class="text-xs text-slate-400 leading-relaxed mt-2">
+          Bem-vindo(a), <strong id="sucessoNome" class="text-slate-600"></strong>. Guarde seu número de matrícula:
+        </p>
+        <div id="sucessoNumero" class="my-6 text-3xl font-extrabold tracking-widest text-[#4338CA] bg-indigo-50 rounded-2xl py-4"></div>
+        <p class="text-xs text-slate-400 mb-1"><span id="sucessoSerie"></span> · <span id="sucessoTurno"></span></p>
+        <p id="sucessoDocs" class="text-xs text-slate-400 mb-6"></p>
+        <a href="../pages/inicio.html" class="block w-full text-center bg-[#0E1326] hover:bg-[#1A2242] text-white font-semibold py-3.5 rounded-xl transition-all duration-200 shadow-md">
+          Acessar o portal
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../mainjs/matricula.js"></script>
+</body>
+</html>

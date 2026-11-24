@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificações | Educa+</title>
+    <link rel="icon" type="image/x-icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/academico.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="../mainjs/academico.js" defer></script>
+</head>
+<body class="academic-page notifications-page">
+    <!-- Link para pular direto ao conteúdo principal (Acessibilidade) -->
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+    <!-- Região para anúncios de voz aos leitores de tela -->
+    <div class="sr-only" id="accessibilityLiveRegion" aria-live="polite"></div>
+
+    <!-- Overlay escuro para fechar o menu mobile ao clicar fora -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="mainSidebar" aria-label="Menu principal">
+        <div class="user-profile">
+            <div class="avatar" aria-label="Iniciais do aluno: LA">LA</div>
+            <div>
+                <h3>Lucas Almeida</h3>
+                <p>2º Ano - Turma B</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Navegação secundária">
+            <a href="inicio.html"><i class="ph ph-house" aria-hidden="true"></i> Início</a>
+            <a href="notificacoes.html" class="active" aria-current="page">
+                <i class="ph ph-bell" aria-hidden="true"></i> Notificações
+                <span class="sidebar-notif-dot" id="sidebarNotifDot" aria-label="Notificações não lidas pendentes"></span>
+            </a>
+            <a href="#"><i class="ph ph-gear" aria-hidden="true"></i> Configurações</a>
+        </nav>
+    </aside>
+
+    <main class="main-content" id="conteudo" tabindex="-1">
+        <header class="top-header">
+            <div class="header-left">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mainSidebar">
+                    <i class="ph ph-list" aria-hidden="true"></i>
+                    <span class="sr-only">Menu</span>
+                </button>
+                <h1>Notificações</h1>
+            </div>
+
+
+        </header>
+
+        <div class="content-wrapper">
+            <div class="notif-toolbar">
+                <div class="notif-title-group">
+                    <h2>Recentes</h2>
+                    <span class="notif-unread-badge" id="notifUnreadBadge" aria-label="Contador de notificações não lidas">4 não lidas</span>
+                </div>
+
+                <div class="notif-actions-group">
+                    <button type="button" class="btn-mark-all" id="markAllReadBtn" aria-label="Marcar todas as notificações como lidas">
+                        <i class="ph ph-checks" aria-hidden="true"></i>
+                        <span class="btn-text">Marcar todas como lidas</span>
+                    </button>
+                    <button type="button" class="btn-reset-notif" id="resetNotifBtn" title="Restaurar notificações como não lidas para demonstração">
+                        <i class="ph ph-arrow-counter-clockwise" aria-hidden="true"></i>
+                        <span>Restaurar</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="notifications-list" id="notificationsList" role="feed" aria-label="Lista de notificações">
+                <!-- Notificação 1 -->
+                <article class="notification-item unread" data-id="notif-1" aria-label="Notificação de Atividade">
+                    <div class="notif-content-left">
+                        <div class="notif-icon icon-blue" aria-hidden="true">
+                            <i class="ph ph-file-text"></i>
+                        </div>
+                        <div class="notif-body">
+                            <div class="notif-header-line">
+                                <h4>Nova atividade: Trabalho de Geografia</h4>
+                                <span class="notif-dot" title="Não lida" aria-label="Não lida"></span>
+                            </div>
+                            <p>O professor Carlos Mendes publicou o Trabalho de Geografia sobre mudanças climáticas. Data limite: 11/09/2026.</p>
+                            <span class="notif-time"><i class="ph ph-clock" aria-hidden="true"></i> Há 25 minutos • Atividades</span>
+                        </div>
+                    </div>
+                    <div class="notif-action-right">
+                        <button type="button" class="btn-mark-read" data-id="notif-1" aria-label="Marcar como lida a notificação de Trabalho de Geografia">
+                            <i class="ph ph-check" aria-hidden="true"></i>
+                            <span class="btn-text">Marcar como lida</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Notificação 2 -->
+                <article class="notification-item unread" data-id="notif-2" aria-label="Notificação de Notas">
+                    <div class="notif-content-left">
+                        <div class="notif-icon icon-yellow" aria-hidden="true">
+                            <i class="ph ph-chart-line-up"></i>
+                        </div>
+                        <div class="notif-body">
+                            <div class="notif-header-line">
+                                <h4>Boletim atualizado: Notas do 2º Bimestre</h4>
+                                <span class="notif-dot" title="Não lida" aria-label="Não lida"></span>
+                            </div>
+                            <p>As notas parciais e médias de Matemática, Biologia e História já foram lançadas no sistema.</p>
+                            <span class="notif-time"><i class="ph ph-clock" aria-hidden="true"></i> Há 2 horas • Boletim</span>
+                        </div>
+                    </div>
+                    <div class="notif-action-right">
+                        <button type="button" class="btn-mark-read" data-id="notif-2" aria-label="Marcar como lida a notificação de Boletim atualizado">
+                            <i class="ph ph-check" aria-hidden="true"></i>
+                            <span class="btn-text">Marcar como lida</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Notificação 3 -->
+                <article class="notification-item unread" data-id="notif-3" aria-label="Notificação de Mural de Avisos">
+                    <div class="notif-content-left">
+                        <div class="notif-icon icon-blue" aria-hidden="true">
+                            <i class="ph ph-megaphone"></i>
+                        </div>
+                        <div class="notif-body">
+                            <div class="notif-header-line">
+                                <h4>Comunicado da Coordenação: Reunião Pedagógica</h4>
+                                <span class="notif-dot" title="Não lida" aria-label="Não lida"></span>
+                            </div>
+                            <p>A coordenação convida alunos e responsáveis para a palestra de orientação vocacional nesta sexta-feira às 18h.</p>
+                            <span class="notif-time"><i class="ph ph-clock" aria-hidden="true"></i> Ontem às 16:30 • Mural de Avisos</span>
+                        </div>
+                    </div>
+                    <div class="notif-action-right">
+                        <button type="button" class="btn-mark-read" data-id="notif-3" aria-label="Marcar como lida a notificação de Comunicado da Coordenação">
+                            <i class="ph ph-check" aria-hidden="true"></i>
+                            <span class="btn-text">Marcar como lida</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Notificação 4 -->
+                <article class="notification-item unread" data-id="notif-4" aria-label="Notificação de Frequência">
+                    <div class="notif-content-left">
+                        <div class="notif-icon icon-red" aria-hidden="true">
+                            <i class="ph ph-warning-circle"></i>
+                        </div>
+                        <div class="notif-body">
+                            <div class="notif-header-line">
+                                <h4>Alerta de Frequência: Física</h4>
+                                <span class="notif-dot" title="Não lida" aria-label="Não lida"></span>
+                            </div>
+                            <p>Sua frequência na disciplina de Física está em 82%. Lembre-se que o índice mínimo legal de presença é 75%.</p>
+                            <span class="notif-time"><i class="ph ph-clock" aria-hidden="true"></i> Ontem às 10:15 • Frequência</span>
+                        </div>
+                    </div>
+                    <div class="notif-action-right">
+                        <button type="button" class="btn-mark-read" data-id="notif-4" aria-label="Marcar como lida a notificação de Alerta de Frequência">
+                            <i class="ph ph-check" aria-hidden="true"></i>
+                            <span class="btn-text">Marcar como lida</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Notificação 5 (Demonstração de notificação já lida) -->
+                <article class="notification-item" data-id="notif-5" aria-label="Notificação de Horário Especial">
+                    <div class="notif-content-left">
+                        <div class="notif-icon icon-gray" aria-hidden="true">
+                            <i class="ph ph-calendar-check"></i>
+                        </div>
+                        <div class="notif-body">
+                            <div class="notif-header-line">
+                                <h4>Horário Especial para a Semana de Avaliações</h4>
+                                <span class="notif-dot hidden" title="Não lida" aria-label="Não lida" style="display: none;"></span>
+                            </div>
+                            <p>A grade atualizada com as salas e horários para as avaliações já está disponível no calendário escolar.</p>
+                            <span class="notif-time"><i class="ph ph-clock" aria-hidden="true"></i> 05 de Setembro • Horários</span>
+                        </div>
+                    </div>
+                    <div class="notif-action-right">
+                        <button type="button" class="btn-mark-read" data-id="notif-5" disabled aria-label="Notificação já lida">
+                            <i class="ph ph-check-circle" style="color: #10b981;" aria-hidden="true"></i>
+                            <span class="btn-text">Lida</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Aluno | Educa+</title>
+    <link rel="icon" type="image/x-icon" href="../assets/Emblema_Educacional_com_Livro_e_Estrela-removebg-preview.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/academico.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="../mainjs/academico.js" defer></script>
+</head>
+<body class="academic-page home-page">
+    <!-- Link para pular direto ao conteúdo principal (Acessibilidade) -->
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+    <!-- Overlay escuro para fechar o menu mobile ao clicar fora -->
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <aside class="sidebar" id="mainSidebar" aria-label="Menu principal">
+        <div class="user-profile">
+            <div class="avatar" aria-label="Iniciais do aluno: LA">LA</div>
+            <div>
+                <h3>Lucas Almeida</h3>
+                <p>2º Ano - Turma B</p>
+            </div>
+        </div>
+
+        <nav class="nav-menu" aria-label="Navegação secundária">
+            <a href="inicio.html" class="active" aria-current="page"><i class="ph ph-house" aria-hidden="true"></i> Início</a>
+            <a href="notificacoes.html">
+                <i class="ph ph-bell" aria-hidden="true"></i> Notificações
+                <span class="sidebar-notif-dot" id="sidebarNotifDot" aria-label="Notificações não lidas pendentes"></span>
+            </a>
+            <a href="#"><i class="ph ph-gear" aria-hidden="true"></i> Configurações</a>
+        </nav>
+    </aside>
+
+    <main class="main-content" id="conteudo" tabindex="-1">
+        <header class="top-header">
+            <div class="header-left">
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mainSidebar">
+                    <i class="ph ph-list" aria-hidden="true"></i>
+                    <span class="sr-only">Menu</span>
+                </button>
+                <h1>Início</h1>
+            </div>
+
+            <div class="header-actions">
+                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Alternar para tema escuro" title="Alternar tema claro e escuro">
+                    <i class="ph ph-moon" aria-hidden="true"></i>
+                    <span class="theme-text">Tema Escuro</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="content-wrapper">
+            <section class="welcome-banner" aria-label="Boas-vindas ao aluno">
+                <p>TERÇA-FEIRA, 09 DE SETEMBRO DE 2026</p>
+                <h2>Bom dia, Lucas!</h2>
+            </section>
+
+            <nav class="dashboard-grid" aria-label="Acessos rápidos do painel">
+                <a href="notas.html" class="card" aria-label="Notas: Ver boletim e desempenho escolar">
+                    <img src="../assets/Notas.png?v=3" alt="Ícone ilustrativo de Notas e Boletim">
+                    <div class="card-text">
+                        <h3>Notas</h3>
+                        <p>Ver boletim e desempenho</p>
+                    </div>
+                </a>
+                <a href="horarios.html" class="card" aria-label="Horários: Grade de aulas e calendário letivo">
+                    <img src="../assets/HorarioCalendario.png?v=3" alt="Ícone ilustrativo de Horários e Calendário">
+                    <div class="card-text">
+                        <h3>Horários</h3>
+                        <p>Grade de aulas e calendário</p>
+                    </div>
+                </a>
+                <a href="faltas.html" class="card" aria-label="Faltas: Frequência e presenças">
+                    <img src="../assets/Faltas.png?v=4" alt="Ícone ilustrativo de Frequência e Faltas">
+                    <div class="card-text">
+                        <h3>Faltas</h3>
+                        <p>Frequência e presenças</p>
+                    </div>
+                </a>
+                <a href="fale-conosco.html" class="card" aria-label="Fale Conosco: Mensagens e canal de suporte">
+                    <img src="../assets/FaleConosco.png?v=3" alt="Ícone ilustrativo de Fale Conosco e Atendimento">
+                    <div class="card-text">
+                        <h3>Fale Conosco</h3>
+                        <p>Mensagens e suporte</p>
+                    </div>
+                </a>
+                <a href="atividades.html" class="card" aria-label="Atividades: Tarefas e entregas de trabalhos">
+                    <img src="../assets/Atividade.png?v=3" alt="Ícone ilustrativo de Atividades Escolares">
+                    <div class="card-text">
+                        <h3>Atividades</h3>
+                        <p>Tarefas e entregas</p>
+                    </div>
+                </a>
+                <a href="mural-avisos.html" class="card" aria-label="Mural de Avisos: Comunicados da coordenação e professores">
+                    <img src="../assets/MuralAvisos.png?v=3" alt="Ícone ilustrativo do Mural de Avisos">
+                    <div class="card-text">
+                        <h3>Mural de Avisos</h3>
+                        <p>Comunicados da coordenação e professores</p>
+                    </div>
+                </a>
+            </nav>
+        </div>
+    </main>
+</body>
+</html>
