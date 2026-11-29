@@ -1998,3 +1998,13 @@ body.home-page {
     border-color: var(--border-color);
     color: var(--text-primary);
 }
+
+/* Botão Sair da Conta na barra lateral */
+.nav-menu a.logout-link {
+    color: #ef4444;
+}
+
+.nav-menu a.logout-link:hover {
+    background-color: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}

@@ -18,11 +18,11 @@
 
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar" aria-label="Menu principal">
-    <div class="user-profile sidebar__user">
-      <div class="avatar avatar--sm" aria-label="Iniciais do aluno: LA">LA</div>
-      <div class="sidebar__user-info">
+    <div class="user-profile">
+      <div class="avatar" aria-label="Iniciais do aluno: LA">LA</div>
+      <div>
         <h3 data-user-name>Lucas Almeida</h3>
-        <p>2º Ano · Turma B</p>
+        <p>2º Ano - Turma B</p>
       </div>
     </div>
 
@@ -34,6 +34,7 @@
       <a href="notificacoes.html" class="nav-item">
         <i class="ph ph-bell" aria-hidden="true"></i>
         <span>Notificações</span>
+        <span class="sidebar-notif-dot" id="sidebarNotifDot" aria-label="Notificações não lidas pendentes"></span>
       </a>
       <a href="configuraçoes.html" class="nav-item is-active" aria-current="page">
         <i class="ph ph-gear" aria-hidden="true"></i>
@@ -132,17 +133,6 @@
         </dl>
       </section>
 
-      <!-- SAIR -->
-      <section class="card card--logout">
-        <div>
-          <h2 class="logout__title">Sair da conta</h2>
-          <p class="logout__text">Você será redirecionado para a tela de login</p>
-        </div>
-        <button type="button" class="btn btn--danger" id="logoutBtn">
-          <svg class="icon" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></svg>
-          Sair da Conta
-        </button>
-      </section>
     </main>
   </div>
 

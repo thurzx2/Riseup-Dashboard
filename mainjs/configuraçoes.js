@@ -59,8 +59,11 @@ $("#passwordForm").onsubmit = (e) => {
 };
 
 
-$("#logoutBtn").onclick = () => {
-  if (confirm("Deseja sair da sua conta?")) {
-    window.location.href = "../Projeto/index.html";
-  }
-};
+const logoutBtn = $("#logoutBtn");
+if (logoutBtn) {
+  logoutBtn.onclick = () => {
+    if (confirm("Deseja sair da sua conta?")) {
+      window.location.href = "../Projeto/index.html";
+    }
+  };
+}

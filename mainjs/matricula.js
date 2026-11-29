@@ -237,7 +237,7 @@ formulario.addEventListener('submit', function (evento) {
 
 pegar('matVoltar').addEventListener('click', function () {
   if (etapaAtual === 1) {
-    window.location.href = '../Projeto/index.html';
+    window.location.href = 'inicio.html';
   } else {
     irParaEtapa(etapaAtual - 1);
   }
