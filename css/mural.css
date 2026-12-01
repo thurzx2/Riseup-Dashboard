@@ -76,14 +76,17 @@
     align-items: center;
     gap: 6px;
     border-radius: 20px;
-    padding: 5px 9px;
-    font-size: 10px;
-    font-weight: 800;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid transparent;
 }
-.category-academico { color: #4338ca; background: #eef2ff; }
-.category-eventos { color: #a16207; background: #fef3c7; }
-.category-administrativo { color: #0369a1; background: #e0f2fe; }
-.category-geral { color: #047857; background: #d1fae5; }
+.notice-category i { font-size: 15px; }
+.category-academico { color: #4338ca; background: #eef2ff; border-color: #c7d2fe; }
+.category-eventos { color: #a16207; background: #fef3c7; border-color: #fcd34d; }
+.category-administrativo { color: #0369a1; background: #e0f2fe; border-color: #7dd3fc; }
+.category-geral { color: #047857; background: #d1fae5; border-color: #6ee7b7; }
 .notice-date { color: #9ca3af; font-size: 11px; }
 .notice-date i { margin-right: 4px; }
 .notice-card-body { padding: 14px 0 16px; }
@@ -203,21 +206,25 @@
 [data-theme="dark"] .category-academico {
     background: #1e2d4a;
     color: #818cf8;
+    border-color: #4f46e5;
 }
 
 [data-theme="dark"] .category-eventos {
     background: #3b2e0a;
     color: #fbbf24;
+    border-color: #b45309;
 }
 
 [data-theme="dark"] .category-administrativo {
     background: #0c2340;
     color: #38bdf8;
+    border-color: #0369a1;
 }
 
 [data-theme="dark"] .category-geral {
     background: #0d2e1e;
     color: #34d399;
+    border-color: #047857;
 }
 
 [data-theme="dark"] .notice-date {
